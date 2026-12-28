@@ -1,1 +1,54 @@
-{ "lectures": \[ { "id": "lec_1", "name": "مبادئ السياحة والضيافة", "lectureNumber": "1", "year": "السنة الأولى", "semester": "فصل أول", "type": "نظري", "pages": 60, "price": 140, "popular": true, "updated": true }, { "id": "lec_2", "name": "تطبيقات الحاسب السياحي", "lectureNumber": "2", "year": "السنة الأولى", "semester": "فصل ثاني", "type": "عملي", "pages": 45, "price": 110, "popular": false, "updated": true }, { "id": "lec_3", "name": "إدارة الفنادق والمنتجعات", "lectureNumber": "1", "year": "السنة الثانية", "semester": "فصل أول", "type": "نظري", "pages": 80, "price": 180, "popular": true, "updated": false }, { "id": "lec_4", "name": "الإرشاد السياحي والتراث", "lectureNumber": "3", "year": "السنة الثالثة", "semester": "فصل ثاني", "type": "عملي", "pages": 55, "price": 130, "popular": false, "updated": true } \], "settings": { "paperPrice": 2, "coverPrice": 20, "oldRate": 100, "newRate": 100, "bundleMinItems": 4, "bundleDiscountPct": 10, "colorAddon": 30, "spiralAddon": 25, "thermalAddon": 35, "publishUrl": "https://titocoast2010-cmd.github.io/tourism-library/", "shamCashAccount": "", "shamCashNote": "أرسل الطلب عبر واتساب أولاً، ثم حوّل المبلغ عبر الشام كاش وأرفق إشعار التحويل في المحادثة." } }
+{
+  "lectures": [
+    {
+      "id": "lec_1798356097106",
+      "name": "اقتصاد",
+      "lectureNumber": "3+4",
+      "year": "السنة الأولى",
+      "semester": "فصل أول",
+      "type": "نظري",
+      "pages": 34,
+      "price": 125,
+      "popular": false,
+      "updated": false
+    },
+    {
+      "id": "lec_1798356047754",
+      "name": "اقتصاد",
+      "lectureNumber": "1+2",
+      "year": "السنة الأولى",
+      "semester": "فصل أول",
+      "type": "نظري",
+      "pages": 20,
+      "price": 50,
+      "popular": false,
+      "updated": false
+    },
+    {
+      "id": "lec_1798356032178",
+      "name": "احصاء",
+      "lectureNumber": "1",
+      "year": "السنة الأولى",
+      "semester": "فصل أول",
+      "type": "نظري",
+      "pages": 14,
+      "price": 50,
+      "popular": false,
+      "updated": false
+    }
+  ],
+  "settings": {
+    "paperPrice": 2,
+    "coverPrice": 20,
+    "oldRate": 100,
+    "newRate": 100,
+    "bundleMinItems": 4,
+    "bundleDiscountPct": 10,
+    "colorAddon": 30,
+    "spiralAddon": 25,
+    "thermalAddon": 35,
+    "publishUrl": "https://example.com/tourism-library",
+    "shamCashAccount": "15def08b95e06985e036b51238fa8301",
+    "shamCashNote": "أرسل الطلب عبر واتساب أولاً، ثم حوّل المبلغ عبر الشام كاش وأرفق إشعار التحويل في المحادثة."
+  }
+}
