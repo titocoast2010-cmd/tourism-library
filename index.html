@@ -4,15 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مكتبة السياحة - متجر المحاضرات</title>
-    <!-- أيقونة تبويب المتصفح (تُحدّث ديناميكياً باللوغو مع بديل SVG آمن) -->
     <link id="dynamicFavicon" rel="icon" type="image/png" href="./logo.png">
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- خط Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
@@ -37,7 +33,6 @@
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
         }
-        /* علامة مائية للوغو في خلفية الصفحة دون إعاقة النقر أو القراءة */
         .page-bg-watermark {
             position: fixed;
             inset: 0;
@@ -58,10 +53,7 @@
             align-items: center;
             justify-content: center;
         }
-        header, main, footer {
-            position: relative;
-            z-index: 1;
-        }
+        header, main, footer { position: relative; z-index: 1; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         @keyframes fadeIn {
@@ -73,7 +65,6 @@
 </head>
 <body class="min-h-screen flex flex-col pb-24 sm:pb-6">
 
-    <!-- خلفية الصفحة باللوغو (علامة مائية ثابتة) -->
     <div class="page-bg-watermark" aria-hidden="true">
         <div class="page-bg-watermark__inner">
             <img data-brand-logo src="" alt="" class="hidden w-full h-full object-contain select-none">
@@ -85,10 +76,8 @@
         </div>
     </div>
 
-    <!-- الشريط العلوي (واجهة الطالب فقط) -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-            <!-- الهوية واللوغو -->
             <div class="flex items-center gap-3">
                 <div class="w-12 h-12 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden shrink-0">
                     <img data-brand-logo src="" alt="شعار مكتبة السياحة Tourism Library" class="hidden w-full h-full object-contain p-0.5">
@@ -105,7 +94,6 @@
                 </div>
             </div>
 
-            <!-- البحث -->
             <div class="order-3 sm:order-2 w-full sm:w-auto sm:flex-1 sm:max-w-md relative">
                 <i class="fa-solid fa-magnifying-glass text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
                 <input type="text" id="searchInput" placeholder="ابحث عن محاضرة أو مادة..."
@@ -115,7 +103,6 @@
                 </button>
             </div>
 
-            <!-- زر السلة -->
             <button type="button" id="openCartBtnTop" class="order-2 sm:order-3 relative px-4 py-2.5 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-extrabold transition flex items-center gap-2 shadow-sm">
                 <i class="fa-solid fa-bag-shopping"></i>
                 <span>السلة</span>
@@ -124,10 +111,7 @@
         </div>
     </header>
 
-    <!-- المحتوى الرئيسي -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
-
-        <!-- الفلاتر -->
         <section class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-3.5 sm:p-5 space-y-3 sm:space-y-4">
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
                 <span class="text-xs font-extrabold text-slate-500 ml-1 shrink-0">السنة:</span>
@@ -140,10 +124,12 @@
                 </div>
             </div>
 
-            <!-- سطر مواد السنة المختارة (يظهر عند الضغط على سنة محددة) -->
-            <div id="yearSubjectsBar" class="hidden flex-wrap items-center gap-2 pt-2.5 border-t border-slate-100">
-                <span id="yearSubjectsTitle" class="text-xs font-extrabold text-royal-800 ml-1">مواد السنة:</span>
-                <div id="yearSubjectsList" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto no-scrollbar"></div>
+            <div id="yearSubjectsBar" class="hidden flex-col gap-2.5 pt-3 border-t border-slate-100">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span id="yearSubjectsTitle" class="text-xs font-extrabold text-royal-800">مواد السنة:</span>
+                    <span class="text-[11px] font-semibold text-slate-400">اضغط على أي مادة لعرض محاضراتها بشكل مستقل</span>
+                </div>
+                <div id="yearSubjectsList" class="flex flex-wrap gap-2"></div>
             </div>
 
             <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5 sm:gap-3 pt-2 border-t border-slate-100">
@@ -185,7 +171,6 @@
             </div>
         </section>
 
-        <!-- شبكة المحاضرات -->
         <section>
             <div id="lecturesGrid" class="flex flex-col gap-6"></div>
             <div id="emptyState" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-2">
@@ -196,55 +181,6 @@
         </section>
     </main>
 
-    <!-- نافذة تفاصيل المادة وإبراز رقم المحاضرة عند الضغط -->
-    <div id="lectureDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div id="lectureDetailBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
-        <div class="relative z-10 w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 space-y-5 animate-fade-in">
-            <div class="flex items-start justify-between gap-3">
-                <div class="space-y-1">
-                    <span id="detailYearSemType" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-blue-50 text-royal-800 border border-blue-200"></span>
-                    <h3 id="detailLectureName" class="text-lg sm:text-xl font-extrabold text-navy-900 leading-snug"></h3>
-                </div>
-                <button type="button" id="closeLectureDetailBtn" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition" aria-label="إغلاق">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="rounded-2xl bg-navy-900 text-white p-5 flex items-center justify-between gap-4 shadow-inner">
-                <div>
-                    <p class="text-xs font-bold text-slate-300">رقم المحاضرة</p>
-                    <p class="text-[11px] text-emerald-300 font-semibold mt-0.5">تأكيد رقم النسخة المطلوبة</p>
-                </div>
-                <div id="detailLectureNumber" class="px-5 py-2.5 rounded-2xl bg-emerald-500 text-navy-900 text-2xl sm:text-3xl font-extrabold tracking-wide">
-                    #1
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 text-xs">
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
-                    <span class="block text-slate-500 font-bold mb-0.5">عدد الصفحات</span>
-                    <span id="detailLecturePages" class="text-sm font-extrabold text-navy-900">0 صفحة</span>
-                </div>
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
-                    <span class="block text-slate-500 font-bold mb-0.5">السعر</span>
-                    <span id="detailLecturePrice" class="text-sm font-extrabold text-royal-700">0 ل.س جديدة</span>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-2.5 pt-1">
-                <button type="button" id="detailAddCartBtn" class="flex-1 py-3 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-extrabold transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-cart-plus"></i>
-                    <span>إضافة إلى السلة</span>
-                </button>
-                <button type="button" id="detailShareBtn" class="px-4 py-3 rounded-2xl bg-blue-50 hover:bg-blue-100 text-royal-800 border border-blue-200 text-sm font-extrabold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-share-nodes"></i>
-                    <span>مشاركة</span>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- شريط السلة العائم للموبايل -->
     <div id="floatingCartBar" class="hidden fixed bottom-4 inset-x-4 z-30 max-w-xl mx-auto">
         <button type="button" id="openCartBtnBottom" class="w-full py-3.5 px-5 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white shadow-xl flex items-center justify-between text-sm font-extrabold transition">
             <span class="flex items-center gap-2">
@@ -255,7 +191,6 @@
         </button>
     </div>
 
-    <!-- التذييل مع قفل الإدارة السري -->
     <footer class="bg-white border-t border-slate-200 mt-12 py-5 px-4 sm:px-6">
         <div class="max-w-7xl mx-auto flex items-center justify-between text-xs text-slate-500 font-semibold">
             <span>© 2026 مكتبة السياحة — جميع الحقوق محفوظة</span>
@@ -265,28 +200,21 @@
         </div>
     </footer>
 
-    <!-- درج سلة المشتريات -->
     <div id="cartDrawer" class="hidden fixed inset-0 z-50 flex justify-end">
         <div id="cartBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
         <aside class="relative z-10 w-full sm:max-w-lg bg-white h-[100dvh] sm:h-full flex flex-col shadow-2xl">
             <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 flex items-center justify-between bg-navy-900 text-white">
                 <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
-                    <i class="fa-solid fa-bag-shopping text-emerald-400"></i>
-                    <span>سلة المشتريات</span>
+                    <i class="fa-solid fa-bag-shopping text-emerald-400"></i><span>سلة المشتريات</span>
                 </h2>
                 <button type="button" id="closeCartBtn" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="إغلاق السلة">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-
             <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
                 <div id="cartItemsContainer" class="space-y-2.5"></div>
-
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
-                    <p class="text-xs font-extrabold text-navy-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-print text-royal-700"></i>
-                        <span>خيارات الطباعة والتجليد</span>
-                    </p>
+                    <p class="text-xs font-extrabold text-navy-900 flex items-center gap-1.5"><i class="fa-solid fa-print text-royal-700"></i><span>خيارات الطباعة والتجليد</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
                             <label for="printColorSelect" class="block text-[11px] font-bold text-slate-600 mb-1">لون الطباعة</label>
@@ -304,225 +232,132 @@
                             </select>
                         </div>
                     </div>
-                </div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
-                    <p class="text-xs font-extrabold text-navy-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-location-dot text-royal-700"></i>
-                        <span>طريقة الاستلام</span>
-                    </p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs font-bold text-slate-700">
-                            <input type="radio" name="deliveryMethod" value="استلام من المكتبة" checked class="accent-navy-900">
-                            <span>استلام من المكتبة</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs font-bold text-slate-700">
-                            <input type="radio" name="deliveryMethod" value="تنسيق موعد لاحق" class="accent-navy-900">
-                            <span>تنسيق موعد لاحق</span>
-                        </label>
+                    <div id="shamCashCheckoutBox" class="hidden pt-2 border-t border-slate-200 text-[11px] text-slate-700 space-y-1">
+                        <p class="font-extrabold text-royal-800"><i class="fa-solid fa-wallet ml-1"></i>بيانات الدفع عبر شام كاش (ShamCash):</p>
+                        <p id="shamCashAccountText" class="font-bold select-all"></p>
+                        <p id="shamCashNoteText" class="text-slate-500"></p>
+                        <p id="activeStaffCheckoutText" class="text-slate-500"></p>
                     </div>
                 </div>
-
-                <!-- طريقة الدفع (نقدي أو عبر الشام كاش بعد تأكيد واتساب) -->
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
-                    <p class="text-xs font-extrabold text-navy-900 flex items-center gap-1.5">
-                        <i class="fa-solid fa-wallet text-royal-700"></i>
-                        <span>طريقة الدفع (بعد تأكيد واتساب)</span>
-                    </p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs font-bold text-slate-700">
-                            <input type="radio" name="paymentMethod" value="cash" checked class="accent-navy-900">
-                            <span>نقداً عند الاستلام</span>
-                        </label>
-                        <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs font-bold text-slate-700">
-                            <input type="radio" name="paymentMethod" value="shamcash" class="accent-emerald-600">
-                            <span>الشام كاش (ShamCash)</span>
-                        </label>
+                <div class="space-y-3">
+                    <div>
+                        <label for="studentNameInput" class="block text-xs font-extrabold text-slate-700 mb-1">اسم الطالب الكامل <span class="text-red-500">*</span></label>
+                        <input type="text" id="studentNameInput" placeholder="اكتب اسمك الثلاثي..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-base sm:text-sm font-semibold outline-none focus:border-navy-900">
                     </div>
-                    <div id="shamCashBox" class="hidden bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 space-y-1.5 text-xs">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-extrabold text-emerald-950">حساب الشام كاش:</span>
-                            <button type="button" id="copyShamCashBtn" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 font-bold text-[11px] hover:bg-emerald-100 transition flex items-center gap-1">
-                                <i class="fa-regular fa-copy"></i>
-                                <span>نسخ الحساب</span>
-                            </button>
-                        </div>
-                        <p id="shamCashAccountDisplay" dir="ltr" class="font-mono font-extrabold text-emerald-900 bg-white px-2.5 py-1.5 rounded-lg border border-emerald-200/80 text-center">غير محدد بعد — تواصل عبر واتساب</p>
-                        <p id="shamCashNoteDisplay" class="text-[11px] font-semibold text-emerald-800">أرسل الطلب عبر واتساب أولاً، ثم حوّل المبلغ عبر الشام كاش وأرفق إشعار التحويل في المحادثة.</p>
+                    <div>
+                        <label for="studentNotesInput" class="block text-xs font-extrabold text-slate-700 mb-1">ملاحظات إضافية (اختياري)</label>
+                        <input type="text" id="studentNotesInput" placeholder="مثال: رقم الدفعة أو ملاحظة للطباعة..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-base sm:text-sm outline-none focus:border-navy-900">
+                    </div>
+                    <div>
+                        <label for="paymentMethodSelect" class="block text-xs font-extrabold text-slate-700 mb-1">طريقة الدفع</label>
+                        <select id="paymentMethodSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold outline-none focus:border-navy-900">
+                            <option value="نقداً عند الاستلام">نقداً عند الاستلام</option>
+                            <option value="شام كاش (ShamCash)">شام كاش (ShamCash)</option>
+                        </select>
                     </div>
                 </div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5 text-xs">
-                    <div class="flex justify-between text-slate-600 font-bold">
-                        <span>مجموع المحاضرات:</span>
-                        <span id="cartSubtotalText">0 ل.س جديدة</span>
-                    </div>
-                    <div class="flex justify-between text-slate-600 font-bold">
-                        <span>إضافات الطباعة والتجليد:</span>
-                        <span id="cartAddonText">0 ل.س جديدة</span>
-                    </div>
-                    <div id="bundleDiscountRow" class="hidden flex justify-between text-emerald-700 font-extrabold bg-emerald-50 px-2.5 py-1.5 rounded-xl">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5 text-xs font-bold text-slate-700">
+                    <div class="flex items-center justify-between"><span>مجموع المحاضرات:</span><span id="cartSubtotalText">0 ل.س جديدة</span></div>
+                    <div class="flex items-center justify-between"><span>إضافات الطباعة والتجليد:</span><span id="cartAddonText">0 ل.س جديدة</span></div>
+                    <div id="bundleDiscountRow" class="hidden flex items-center justify-between text-emerald-700">
                         <span id="bundleDiscountLabel">خصم باقة:</span>
-                        <span id="cartDiscountText">-0 ل.س جديدة</span>
+                        <span id="cartDiscountText">0 ل.س جديدة</span>
                     </div>
-                    <div class="flex justify-between text-base font-extrabold text-navy-900 pt-2 border-t border-slate-200">
+                    <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-sm font-extrabold text-navy-900">
                         <span>المجموع النهائي:</span>
                         <span id="cartTotalText" class="text-royal-700">0 ل.س جديدة</span>
                     </div>
                 </div>
-
-                <p class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-info text-amber-600"></i>
-                    <span>الدفع والتأكيد يتم مباشرة عبر واتساب بعد إرسال الطلب.</span>
-                </p>
-
-                <div class="space-y-3">
-                    <div>
-                        <label for="studentNameInput" class="block text-xs font-extrabold text-slate-700 mb-1">اسم الطالب الكامل <span class="text-red-500">*</span></label>
-                        <input type="text" id="studentNameInput" placeholder="اكتب اسمك الثلاثي..."
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-base sm:text-sm font-semibold outline-none focus:border-navy-900">
-                    </div>
-                    <div>
-                        <label for="studentNotesInput" class="block text-xs font-extrabold text-slate-700 mb-1">ملاحظات إضافية (اختياري)</label>
-                        <input type="text" id="studentNotesInput" placeholder="مثال: رقم الدفعة أو ملاحظة للطباعة..."
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-base sm:text-sm outline-none focus:border-navy-900">
-                    </div>
-                </div>
             </div>
-
             <div class="p-4 border-t border-slate-200 bg-white">
                 <button type="button" id="sendWhatsappBtn" class="w-full py-3.5 rounded-2xl bg-whatsapp-500 hover:bg-whatsapp-600 text-white font-extrabold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                    <span>إرسال الطلب عبر واتساب</span>
+                    <i class="fa-brands fa-whatsapp text-xl"></i><span>إرسال الطلب عبر واتساب</span>
                 </button>
             </div>
         </aside>
     </div>
 
-    <!-- نافذة تسجيل الدخول للإدارة -->
     <div id="loginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
         <div id="loginBackdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
         <div class="relative z-10 w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 space-y-4 animate-fade-in">
             <div class="flex items-center justify-between">
-                <h3 class="text-base font-extrabold text-navy-900 flex items-center gap-2">
-                    <i class="fa-solid fa-shield-halved text-royal-700"></i>
-                    <span>دخول لوحة الإدارة</span>
-                </h3>
-                <button type="button" id="closeLoginBtn" class="text-slate-400 hover:text-slate-700" aria-label="إغلاق">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
+                <h3 class="text-base font-extrabold text-navy-900 flex items-center gap-2"><i class="fa-solid fa-shield-halved text-royal-700"></i><span>دخول لوحة الإدارة</span></h3>
+                <button type="button" id="closeLoginBtn" class="text-slate-400 hover:text-slate-700" aria-label="إغلاق"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <form id="loginForm" class="space-y-3">
                 <div>
                     <label for="adminPassInput" class="block text-xs font-bold text-slate-600 mb-1">كلمة المرور</label>
-                    <input type="password" id="adminPassInput" required placeholder="أدخل كلمة المرور..."
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold outline-none focus:border-navy-900">
+                    <input type="password" id="adminPassInput" required placeholder="أدخل كلمة المرور..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold outline-none focus:border-navy-900">
                 </div>
-                <p id="loginErrorMsg" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
-                    كلمة المرور غير صحيحة.
-                </p>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-extrabold transition">
-                    دخول
-                </button>
+                <p id="loginErrorMsg" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">كلمة المرور غير صحيحة.</p>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-extrabold transition">دخول</button>
             </form>
         </div>
     </div>
 
-    <!-- نافذة لوحة الإدارة السرية -->
     <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4">
         <div id="adminBackdrop" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs"></div>
         <div class="relative z-10 w-full max-w-6xl bg-white rounded-none sm:rounded-3xl shadow-2xl border-0 sm:border border-slate-200 h-[100dvh] sm:h-auto sm:max-h-[92vh] flex flex-col overflow-hidden animate-fade-in">
             <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-navy-900 text-white flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-white border border-white/30 shadow-sm flex items-center justify-center overflow-hidden shrink-0">
-                        <img data-brand-logo src="" alt="شعار مكتبة السياحة" class="hidden w-full h-full object-contain p-0.5">
-                        <svg data-brand-fallback viewBox="0 0 64 64" class="w-8 h-8" aria-hidden="true">
-                            <circle cx="32" cy="32" r="28" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"></circle>
-                            <text x="32" y="39" text-anchor="middle" font-family="Cairo, sans-serif" font-size="19" font-weight="800" fill="#e11d48">TL</text>
-                        </svg>
-                    </div>
-                    <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
-                        <i class="fa-solid fa-sliders text-emerald-400"></i>
-                        <span>لوحة إدارة مكتبة السياحة</span>
-                    </h3>
-                </div>
-                <button type="button" id="closeAdminBtn" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="إغلاق لوحة الإدارة">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2"><i class="fa-solid fa-sliders text-emerald-400"></i><span>لوحة إدارة مكتبة السياحة</span></h3>
+                <button type="button" id="closeAdminBtn" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition" aria-label="إغلاق لوحة الإدارة"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
-            <!-- التبويبات الخمسة -->
-            <div class="px-4 sm:px-6 pt-3 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto no-scrollbar">
-                <button type="button" data-tab="lectures" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold bg-white text-navy-900 border-t border-x border-slate-200 whitespace-nowrap">المحاضرات</button>
-                <button type="button" data-tab="pricing" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 whitespace-nowrap">التسعير التلقائي</button>
-                <button type="button" data-tab="bundles" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 whitespace-nowrap">الباقات والطباعة</button>
-                <button type="button" data-tab="backup" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 whitespace-nowrap">النسخ الاحتياطي</button>
-                <button type="button" data-tab="security" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 whitespace-nowrap">الأمان والنشر</button>
+            <div class="px-4 sm:px-5 pt-3 border-b border-slate-200 bg-slate-50 flex gap-1.5 overflow-x-auto no-scrollbar">
+                <button type="button" data-admin-tab="lectures" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-extrabold bg-white text-navy-900 border-t border-x border-slate-200 whitespace-nowrap">المحاضرات</button>
+                <button type="button" data-admin-tab="pricing" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-navy-900 whitespace-nowrap">الأسعار والخصومات</button>
+                <button type="button" data-admin-tab="inventory" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-navy-900 whitespace-nowrap">المخزون والديون</button>
+                <button type="button" data-admin-tab="security" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-navy-900 whitespace-nowrap">الأمان والشعار</button>
+                <button type="button" data-admin-tab="backup" class="admin-tab px-4 py-2.5 rounded-t-xl text-xs font-bold text-slate-600 hover:text-navy-900 whitespace-nowrap">النسخ الاحتياطي (JSON)</button>
             </div>
 
-            <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
-                <!-- 1. المحاضرات -->
-                <div id="tab-lectures" class="admin-panel space-y-5">
-                    <form id="lectureForm" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+                <!-- تبويب المحاضرات -->
+                <div id="tab-lectures" class="admin-panel space-y-4">
+                    <form id="lectureForm" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <input type="hidden" id="editLectureId">
-                        <div class="sm:col-span-3">
-                            <label for="lectureName" class="block text-xs font-bold text-slate-600 mb-1">اسم المادة / المحاضرة</label>
-                            <input type="text" id="lectureName" required placeholder="مثال: مبادئ السياحة"
-                                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">اسم المحاضرة</label>
+                            <input type="text" id="lecName" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
                         </div>
-                        <div class="sm:col-span-2">
-                            <label for="lectureNumber" class="block text-xs font-bold text-slate-600 mb-1">رقم المحاضرة</label>
-                            <input type="text" id="lectureNumber" placeholder="مثال: 1 أو 02 أو عملي 3"
-                                class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-royal-800">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">المادة</label>
+                            <input type="text" id="lecSubject" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
                         </div>
-                        <div class="sm:col-span-2">
-                            <label for="lectureYear" class="block text-xs font-bold text-slate-600 mb-1">السنة</label>
-                            <select id="lectureYear" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">السنة</label>
+                            <select id="lecYear" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
                                 <option value="السنة الأولى">السنة الأولى</option>
                                 <option value="السنة الثانية">السنة الثانية</option>
                                 <option value="السنة الثالثة">السنة الثالثة</option>
                                 <option value="السنة الرابعة">السنة الرابعة</option>
                             </select>
                         </div>
-                        <div class="sm:col-span-2">
-                            <label for="lectureSemester" class="block text-xs font-bold text-slate-600 mb-1">الفصل</label>
-                            <select id="lectureSemester" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">الفصل</label>
+                            <select id="lecSemester" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
                                 <option value="فصل أول">فصل أول</option>
                                 <option value="فصل ثاني">فصل ثاني</option>
                             </select>
                         </div>
-                        <div class="sm:col-span-1">
-                            <label for="lectureType" class="block text-xs font-bold text-slate-600 mb-1">النوع</label>
-                            <select id="lectureType" class="w-full px-2 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">النوع</label>
+                            <select id="lecType" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
                                 <option value="نظري">نظري</option>
                                 <option value="عملي">عملي</option>
                             </select>
                         </div>
-                        <div class="sm:col-span-1">
-                            <label for="lecturePages" class="block text-xs font-bold text-slate-600 mb-1">الصفحات</label>
-                            <input type="number" id="lecturePages" required min="1" placeholder="60"
-                                class="w-full px-2 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">عدد الصفحات</label>
+                            <input type="number" id="lecPages" min="1" value="10" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
                         </div>
-                        <div class="sm:col-span-1">
-                            <label for="lecturePrice" class="block text-xs font-bold text-slate-600 mb-1">السعر</label>
-                            <input type="number" id="lecturePrice" required min="0" step="0.5" placeholder="140"
-                                class="w-full px-2 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-royal-700">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">السعر (ل.س جديدة)</label>
+                            <input type="number" id="lecPrice" min="0" step="0.5" value="50" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
                         </div>
-                        <div class="sm:col-span-12 flex flex-wrap items-center justify-between gap-3 pt-1">
-                            <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
-                                <label class="flex items-center gap-1.5 cursor-pointer">
-                                    <input type="checkbox" id="lecturePopular" class="accent-amber-600 w-4 h-4">
-                                    <span>الأكثر طلباً</span>
-                                </label>
-                                <label class="flex items-center gap-1.5 cursor-pointer">
-                                    <input type="checkbox" id="lectureUpdated" class="accent-emerald-600 w-4 h-4">
-                                    <span>محدّث للفصل الحالي</span>
-                                </label>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <button type="button" id="cancelEditBtn" class="hidden px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">إلغاء</button>
-                                <button type="submit" id="saveLectureBtn" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold">حفظ المحاضرة</button>
-                            </div>
+                        <div class="flex items-end gap-2">
+                            <button type="submit" id="saveLectureBtn" class="flex-1 py-2 px-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-extrabold">حفظ المحاضرة</button>
+                            <button type="button" id="cancelEditBtn" class="hidden py-2 px-3 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">إلغاء</button>
                         </div>
                     </form>
 
@@ -530,14 +365,7 @@
                         <table class="w-full text-right text-xs sm:text-sm">
                             <thead class="bg-slate-100 text-slate-600 font-bold border-b border-slate-200">
                                 <tr>
-                                    <th class="px-3.5 py-3">المادة</th>
-                                    <th class="px-3.5 py-3">رقم المحاضرة</th>
-                                    <th class="px-3.5 py-3">السنة</th>
-                                    <th class="px-3.5 py-3">الفصل</th>
-                                    <th class="px-3.5 py-3">النوع</th>
-                                    <th class="px-3.5 py-3">الصفحات</th>
-                                    <th class="px-3.5 py-3">السعر</th>
-                                    <th class="px-3.5 py-3 text-center">إجراءات</th>
+                                    <th class="px-3.5 py-3">المحاضرة</th><th class="px-3.5 py-3">السنة</th><th class="px-3.5 py-3">الفصل</th><th class="px-3.5 py-3">النوع</th><th class="px-3.5 py-3">الصفحات</th><th class="px-3.5 py-3">السعر</th><th class="px-3.5 py-3">إجراءات</th>
                                 </tr>
                             </thead>
                             <tbody id="adminTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
@@ -545,270 +373,109 @@
                     </div>
                 </div>
 
-                <!-- 2. التسعير التلقائي -->
-                <div id="tab-pricing" class="admin-panel hidden grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-                        <h4 class="text-sm font-extrabold text-navy-900">حسب سعر الورقة + الغلاف</h4>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label for="paperPriceInput" class="block text-xs font-bold text-slate-600 mb-1">سعر الورقة</label>
-                                <input type="number" id="paperPriceInput" min="0" step="0.1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold">
-                            </div>
-                            <div>
-                                <label for="coverPriceInput" class="block text-xs font-bold text-slate-600 mb-1">تكلفة الغلاف</label>
-                                <input type="number" id="coverPriceInput" min="0" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold">
-                            </div>
-                        </div>
-                        <button type="button" id="applyPaperPricingBtn" class="w-full py-2.5 rounded-xl bg-royal-700 hover:bg-royal-800 text-white text-xs sm:text-sm font-bold transition">
-                            تحديث جميع الأسعار حسب الورقة
-                        </button>
-                    </div>
+                <!-- تبويب الأسعار والخصومات -->
+                <div id="tab-pricing" class="admin-panel hidden space-y-4">
+                    <form id="pricingForm" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1">سعر الصفحة أبيض وأسود</label><input type="number" id="setBwPagePrice" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1">سعر الصفحة ملون</label><input type="number" id="setColorPagePrice" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1">سعر الغلاف / التكلفة</label><input type="number" id="setCoverPrice" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1">إضافة الطباعة الملونة (لكل محاضرة)</label><input type="number" id="setColorAddon" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1">إضافة تجليد سلك</label><input type="number" id="setSpiralAddon" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1">إضافة تجليد حراري</label><input type="number" id="setThermalAddon" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1">حد الباقة (عدد المحاضرات)</label><input type="number" id="setBundleMin" min="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1">نسبة خصم الباقة (%)</label><input type="number" id="setBundlePct" min="0" max="80" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></div>
+                        <div class="flex items-end"><button type="submit" class="w-full py-2.5 rounded-xl bg-royal-700 hover:bg-royal-800 text-white text-xs font-extrabold">حفظ الأسعار والطباعة</button></div>
+                    </form>
+                </div>
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-                        <h4 class="text-sm font-extrabold text-navy-900">حسب سعر الصرف (معامل تحديث شامل)</h4>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label for="oldRateInput" class="block text-xs font-bold text-slate-600 mb-1">السعر السابق</label>
-                                <input type="number" id="oldRateInput" min="0.0001" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold">
-                            </div>
-                            <div>
-                                <label for="newRateInput" class="block text-xs font-bold text-slate-600 mb-1">السعر الجديد</label>
-                                <input type="number" id="newRateInput" min="0" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold">
-                            </div>
-                        </div>
-                        <button type="button" id="applyRatePricingBtn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
-                            تحديث جميع الأسعار حسب الصرف
-                        </button>
+                <!-- تبويب المخزون والديون -->
+                <div id="tab-inventory" class="admin-panel hidden space-y-4">
+                    <form id="inventoryForm" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-wrap gap-3 items-end">
+                        <div class="flex-1 min-w-[180px]"><label class="block text-xs font-bold text-slate-600 mb-1">اسم الصنف / الورق</label><input type="text" id="invItemName" required placeholder="مثال: رزمة ورق A4" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold"></div>
+                        <div class="w-32"><label class="block text-xs font-bold text-slate-600 mb-1">الكمية</label><input type="number" id="invItemQty" required min="0" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></div>
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-royal-700 text-white text-xs font-extrabold">إضافة للمخزون</button>
+                    </form>
+                    <div id="inventoryList" class="space-y-2"></div>
+
+                    <form id="debtForm" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-wrap gap-3 items-end">
+                        <div class="flex-1 min-w-[180px]"><label class="block text-xs font-bold text-slate-600 mb-1">اسم الطالب</label><input type="text" id="debtStudent" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold"></div>
+                        <div class="w-36"><label class="block text-xs font-bold text-slate-600 mb-1">المبلغ</label><input type="number" id="debtAmount" required min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></div>
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-extrabold">إضافة دين</button>
+                    </form>
+                    <div id="debtsList" class="space-y-2"></div>
+                </div>
+
+                <!-- تبويب الأمان والشعار -->
+                <div id="tab-security" class="admin-panel hidden space-y-4">
+                    <form id="shamCashForm" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1">حساب شام كاش (ShamCash)</label><input type="text" id="setShamCashAccount" placeholder="مثال: رقم الحساب أو الكود" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1">الموظف النشط</label><input type="text" id="setActiveStaff" placeholder="مثال: محمد" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold"></div>
+                        <div><label class="block text-xs font-bold text-slate-600 mb-1">ملاحظة الدفع</label><input type="text" id="setShamCashNote" placeholder="مثال: إرسال صورة الإشعار عبر واتساب" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold"></div>
+                        <button type="submit" class="py-2.5 px-4 rounded-xl bg-royal-700 hover:bg-royal-800 text-white text-xs font-extrabold">حفظ إعدادات شام كاش</button>
+                    </form>
+                    <form id="passwordForm" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-wrap gap-3 items-end">
+                        <div class="flex-1 min-w-[200px]"><label class="block text-xs font-bold text-slate-600 mb-1">كلمة مرور الإدارة الجديدة (4 أحرف+)</label><input type="password" id="newAdminPass" required minlength="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold"></div>
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">تحديث كلمة المرور</button>
+                    </form>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+                        <label class="block text-xs font-bold text-slate-600">تغيير شعار المتجر محلياً</label>
+                        <input type="file" id="logoFileInput" accept="image/*" class="text-xs">
                     </div>
                 </div>
 
-                <!-- 3. الباقات والطباعة -->
-                <div id="tab-bundles" class="admin-panel hidden space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-                        <div>
-                            <label for="bundleMinInput" class="block text-xs font-bold text-slate-600 mb-1">حد المواد للخصم</label>
-                            <input type="number" id="bundleMinInput" min="2" max="50" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold">
-                        </div>
-                        <div>
-                            <label for="bundleDiscountInput" class="block text-xs font-bold text-slate-600 mb-1">نسبة الخصم (%)</label>
-                            <input type="number" id="bundleDiscountInput" min="0" max="80" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold">
-                        </div>
-                        <div>
-                            <label for="colorAddonInput" class="block text-xs font-bold text-slate-600 mb-1">إضافة ملون</label>
-                            <input type="number" id="colorAddonInput" min="0" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold">
-                        </div>
-                        <div>
-                            <label for="spiralAddonInput" class="block text-xs font-bold text-slate-600 mb-1">إضافة سلك</label>
-                            <input type="number" id="spiralAddonInput" min="0" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold">
-                        </div>
-                        <div>
-                            <label for="thermalAddonInput" class="block text-xs font-bold text-slate-600 mb-1">إضافة حراري</label>
-                            <input type="number" id="thermalAddonInput" min="0" step="0.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold">
-                        </div>
-                    </div>
-                    <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label for="shamCashAccountInput" class="block text-xs font-extrabold text-emerald-950 mb-1">رقم / كود حساب الشام كاش (ShamCash)</label>
-                            <input type="text" id="shamCashAccountInput" dir="ltr" placeholder="مثال: 0994754036 أو كود المحفظة"
-                                class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-sm font-mono font-bold">
-                        </div>
-                        <div>
-                            <label for="shamCashNoteInput" class="block text-xs font-extrabold text-emerald-950 mb-1">تعليمات التحويل بعد واتساب</label>
-                            <input type="text" id="shamCashNoteInput" placeholder="أرسل لقطة الإشعار بعد تأكيد الموظف"
-                                class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-sm font-semibold">
-                        </div>
-                    </div>
-                    <button type="button" id="saveBundleSettingsBtn" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold transition">
-                        حفظ إعدادات الباقات والطباعة
-                    </button>
-                </div>
-
-                <!-- 4. النسخ الاحتياطي -->
+                <!-- تبويب النسخ الاحتياطي -->
                 <div id="tab-backup" class="admin-panel hidden space-y-4">
                     <div class="flex flex-wrap gap-2">
                         <button type="button" id="exportJsonBtn" class="px-4 py-2 rounded-xl bg-royal-700 hover:bg-royal-800 text-white text-xs font-bold">تصدير JSON</button>
                         <button type="button" id="importJsonBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">استيراد JSON</button>
-                        <button type="button" id="resetDefaultsBtn" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">استعادة الافتراضي</button>
                     </div>
-                    <textarea id="jsonArea" rows="7" dir="ltr" placeholder='{"lectures":[...],"settings":{...}}'
-                        class="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 text-xs font-mono outline-none focus:border-navy-900"></textarea>
-                </div>
-
-                <!-- 5. الأمان والنشر -->
-                <div id="tab-security" class="admin-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-                        <h4 class="text-sm font-extrabold text-navy-900">تغيير كلمة المرور</h4>
-                        <form id="changePasswordForm" class="space-y-2.5">
-                            <input type="password" id="currentPassInput" required placeholder="كلمة المرور الحالية" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm">
-                            <input type="password" id="newPassInput" required minlength="4" placeholder="كلمة المرور الجديدة" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm">
-                            <input type="password" id="confirmPassInput" required minlength="4" placeholder="تأكيد كلمة المرور الجديدة" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm">
-                            <div class="flex flex-wrap gap-2 pt-1">
-                                <button type="submit" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold">حفظ كلمة المرور</button>
-                                <button type="button" id="resetDefaultPassBtn" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">استعادة 1234</button>
-                            </div>
-                        </form>
-
-                        <div class="pt-3 border-t border-slate-200 text-xs text-slate-600 space-y-1">
-                            <p class="font-extrabold text-navy-900">إرشادات نشر مجانية (24/7):</p>
-                            <p>• <b>GitHub Pages:</b> ارفع <code>index.html</code> إلى مستودع وفعّل Pages.</p>
-                            <p>• <b>Netlify:</b> اسحب الملف إلى Netlify Drop للحصول على رابط دائم.</p>
-                        </div>
-
-                        <!-- تعديل صورة اللوغو ووضع الصورة الأصلية -->
-                        <div class="pt-3 border-t border-slate-200 space-y-2.5">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h5 class="text-xs font-extrabold text-navy-900 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-image text-royal-700"></i>
-                                    <span>هوية المكتبة</span>
-                                </h5>
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <button type="button" id="useOriginalLogoQuickBtn" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition flex items-center gap-1.5">
-                                        <i class="fa-solid fa-rotate-left"></i>
-                                        <span>وضع الصورة الأصلية للوغو</span>
-                                    </button>
-                                    <button type="button" id="openLogoEditorBtn" class="px-3.5 py-1.5 rounded-xl bg-royal-700 hover:bg-royal-800 text-white text-xs font-bold transition flex items-center gap-1.5">
-                                        <i class="fa-solid fa-pen-to-square"></i>
-                                        <span>تعديل صورة اللوغو</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div id="logoEditorPanel" class="hidden bg-white border border-slate-200 rounded-2xl p-3.5 space-y-3 animate-fade-in">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-extrabold text-navy-900">أداة تعديل صورة اللوغو</span>
-                                    <button type="button" id="closeLogoEditorBtn" class="text-slate-400 hover:text-slate-700 text-xs" aria-label="إغلاق أداة اللوغو">
-                                        <i class="fa-solid fa-xmark"></i>
-                                    </button>
-                                </div>
-
-                                <div>
-                                    <label for="logoFileInput" class="block text-[11px] font-bold text-slate-600 mb-1">1. اختيار صورة من الجهاز (PNG / JPG / WEBP)</label>
-                                    <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp"
-                                        class="w-full text-xs text-slate-700 file:ml-3 file:px-3 file:py-1.5 file:rounded-xl file:border-0 file:bg-slate-100 file:text-navy-900 file:font-bold hover:file:bg-slate-200 cursor-pointer">
-                                </div>
-
-                                <div class="space-y-1.5">
-                                    <label for="logoUrlInput" class="block text-[11px] font-bold text-slate-600">2. لصق رابط صورة مباشر (URL)</label>
-                                    <div class="flex gap-2">
-                                        <input type="url" id="logoUrlInput" dir="ltr" placeholder="https://example.com/logo.png"
-                                            class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-mono outline-none focus:border-navy-900">
-                                        <button type="button" id="saveLogoUrlBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap">
-                                            حفظ الرابط
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-center justify-between pt-1">
-                                    <button type="button" id="resetDefaultLogoBtn" class="px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition flex items-center gap-1.5">
-                                        <i class="fa-solid fa-rotate-left"></i>
-                                        <span>استعادة اللوغو الافتراضي</span>
-                                    </button>
-                                    <span id="logoSourceHint" class="text-[11px] font-semibold text-slate-500">المصدر: افتراضي (TL مدمج)</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col items-center justify-center space-y-3 text-center">
-                        <div class="flex items-center gap-2">
-                            <div class="w-9 h-9 rounded-full bg-white border border-slate-200 shadow-xs flex items-center justify-center overflow-hidden shrink-0">
-                                <img data-brand-logo src="" alt="شعار المكتبة" class="hidden w-full h-full object-contain p-0.5">
-                                <svg data-brand-fallback viewBox="0 0 64 64" class="w-7 h-7" aria-hidden="true">
-                                    <circle cx="32" cy="32" r="28" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"></circle>
-                                    <text x="32" y="39" text-anchor="middle" font-family="Cairo, sans-serif" font-size="19" font-weight="800" fill="#e11d48">TL</text>
-                                </svg>
-                            </div>
-                            <h4 class="text-sm font-extrabold text-navy-900">بطاقة QR Code قابلة للطباعة</h4>
-                        </div>
-                        <div class="flex w-full gap-2">
-                            <input type="url" id="qrUrlInput" dir="ltr" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono">
-                            <button type="button" id="regenQrBtn" class="px-3.5 py-2 rounded-xl bg-royal-700 text-white text-xs font-bold">توليد</button>
-                        </div>
-                        <div class="relative rounded-2xl border border-slate-200 bg-white p-2.5 shadow-xs">
-                            <canvas id="qrCanvas" width="196" height="196" class="block rounded-xl"></canvas>
-                            <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-                                <div class="w-11 h-11 rounded-full bg-white border-2 border-slate-900 shadow-sm flex items-center justify-center overflow-hidden">
-                                    <img data-brand-logo src="" alt="TL" class="hidden w-full h-full object-contain p-0.5">
-                                    <svg data-brand-fallback viewBox="0 0 64 64" class="w-8 h-8" aria-hidden="true">
-                                        <text x="32" y="40" text-anchor="middle" font-family="Cairo, sans-serif" font-size="22" font-weight="800" fill="#e11d48">TL</text>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                        <p id="qrCaption" dir="ltr" class="text-[11px] font-mono text-slate-500 break-all"></p>
-                    </div>
+                    <textarea id="jsonArea" rows="9" dir="ltr" class="w-full p-3.5 rounded-2xl border border-slate-300 bg-slate-50 text-xs font-mono outline-none focus:border-navy-900"></textarea>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- إشعار Toast -->
     <div id="toastBox" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-2xl bg-navy-900 text-white text-xs sm:text-sm font-extrabold shadow-xl"></div>
 
     <script>
     (function () {
         'use strict';
 
-        // الثوابت الأساسية
         const WHATSAPP_PHONE = '963994754036';
         const DEFAULT_ADMIN_PASS = '1234';
         const DEFAULT_LOGO_DATA_URL = './logo.png';
-        const SVG_FAVICON_FALLBACK = DEFAULT_LOGO_DATA_URL;
-        // مفاتيح التخزين المحلي
+
         const KEYS = {
             lectures: 'tourism_lib_lectures_clean_v1',
             cart: 'tourism_lib_cart_clean_v1',
             settings: 'tourism_lib_settings_clean_v1',
             password: 'tourism_lib_pass_clean_v1',
-            orderSeq: 'tourism_lib_order_seq_clean_v1',
-            customLogo: 'tourism_lib_custom_logo_v1'
+            customLogo: 'tourism_lib_custom_logo_v1',
+            debts: 'tourism_lib_debts_clean_v1'
         };
 
         const DEFAULT_SETTINGS = {
-            paperPrice: 2,
-            coverPrice: 20,
-            oldRate: 100,
-            newRate: 100,
-            bundleMinItems: 4,
-            bundleDiscountPct: 10,
-            colorAddon: 30,
-            spiralAddon: 25,
-            thermalAddon: 35,
-            publishUrl: '',
-            shamCashAccount: '',
-            shamCashNote: 'أرسل الطلب عبر واتساب أولاً، ثم حوّل المبلغ عبر الشام كاش وأرفق إشعار التحويل في المحادثة.'
+            paperPrice: 3, bwPagePrice: 3, colorPagePrice: 8, coverPrice: 0,
+            bundleMinItems: 4, bundleDiscountPct: 10,
+            colorAddon: 30, spiralAddon: 25, thermalAddon: 35,
+            activeStaff: 'محمد',
+            shamCashAccount: '', shamCashNote: 'يرجى إرسال صورة إشعار التحويل مع الطلب'
         };
-
-        const DEFAULT_LECTURES = [
-            { id: 'lec_1', name: 'مبادئ السياحة والضيافة', lectureNumber: '1', year: 'السنة الأولى', semester: 'فصل أول', type: 'نظري', pages: 60, price: 140, popular: true, updated: true },
-            { id: 'lec_2', name: 'تطبيقات الحاسب السياحي', lectureNumber: '2', year: 'السنة الأولى', semester: 'فصل ثاني', type: 'عملي', pages: 45, price: 110, popular: false, updated: true },
-            { id: 'lec_3', name: 'إدارة الفنادق والمنتجعات', lectureNumber: '1', year: 'السنة الثانية', semester: 'فصل أول', type: 'نظري', pages: 80, price: 180, popular: true, updated: false },
-            { id: 'lec_4', name: 'الإرشاد السياحي والتراث', lectureNumber: '3', year: 'السنة الثالثة', semester: 'فصل ثاني', type: 'عملي', pages: 55, price: 130, popular: false, updated: true }
-        ];
-
-        function safeGetStorage(key) {
-            try { return localStorage.getItem(key); } catch (e) { return null; }
-        }
-        function safeSetStorage(key, val) {
-            try { localStorage.setItem(key, val); } catch (e) { /* تجاهل */ }
-        }
-        function safeRemoveStorage(key) {
-            try { localStorage.removeItem(key); } catch (e) { /* تجاهل */ }
-        }
-        function safeParseJSON(raw, fallback) {
-            if (!raw) return fallback;
-            try { return JSON.parse(raw); } catch (e) { return fallback; }
-        }
 
         let lectures = [];
         let cart = [];
+        let debts = [];
+        let inventory = [];
         let settings = Object.assign({}, DEFAULT_SETTINGS);
-        let filters = { year: 'الكل', semester: 'الكل', type: 'الكل', popularOnly: false, search: '', sortBy: 'name_asc' };
+        let filters = { year: 'الكل', subject: 'الكل', semester: 'الكل', type: 'الكل', popularOnly: false, search: '', sortBy: 'name_asc' };
         let toastTimer = null;
 
         const el = {
             searchInput: document.getElementById('searchInput'),
             clearSearchBtn: document.getElementById('clearSearchBtn'),
+            yearSubjectsBar: document.getElementById('yearSubjectsBar'),
+            yearSubjectsTitle: document.getElementById('yearSubjectsTitle'),
+            yearSubjectsList: document.getElementById('yearSubjectsList'),
             popularFilterBtn: document.getElementById('popularFilterBtn'),
             resultsCount: document.getElementById('resultsCount'),
             lecturesGrid: document.getElementById('lecturesGrid'),
@@ -834,119 +501,49 @@
             adminPassInput: document.getElementById('adminPassInput'),
             loginErrorMsg: document.getElementById('loginErrorMsg'),
             adminModal: document.getElementById('adminModal'),
-            lectureForm: document.getElementById('lectureForm'),
-            editLectureId: document.getElementById('editLectureId'),
             adminTableBody: document.getElementById('adminTableBody'),
             jsonArea: document.getElementById('jsonArea'),
+            debtsList: document.getElementById('debtsList'),
             toastBox: document.getElementById('toastBox')
         };
 
         function showToast(message, isError) {
             if (!el.toastBox) return;
             el.toastBox.textContent = message;
-            el.toastBox.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-2xl text-white text-xs sm:text-sm font-extrabold shadow-xl ' +
-                (isError ? 'bg-red-600' : 'bg-navy-900');
+            el.toastBox.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] px-5 py-2.5 rounded-2xl text-white text-xs sm:text-sm font-extrabold shadow-xl ' + (isError ? 'bg-red-600' : 'bg-navy-900');
             el.toastBox.classList.remove('hidden');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(function () { el.toastBox.classList.add('hidden'); }, 2600);
+            toastTimer = setTimeout(function () { el.toastBox.classList.add('hidden'); }, 2500);
         }
 
-        function roundSYP(val) {
-            var n = Number(val);
-            if (!isFinite(n) || n < 0) return 0;
-            return Math.round(n * 10) / 10;
-        }
+        function roundSYP(val) { var n = Number(val); return (!isFinite(n) || n < 0) ? 0 : Math.round(n * 10) / 10; }
+        function formatPrice(val) { var n = roundSYP(val); return (Number.isInteger(n) ? n.toLocaleString('ar-SY') : n.toFixed(1)) + ' ل.س جديدة'; }
+        function getAdminPassword() { var saved = localStorage.getItem(KEYS.password); return saved && saved.length >= 4 ? saved : DEFAULT_ADMIN_PASS; }
+        function escapeHtml(str) { return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-        function formatPrice(val) {
-            var n = roundSYP(val);
-            return (Number.isInteger(n) ? n.toLocaleString('ar-SY') : n.toFixed(1)) + ' ل.س جديدة';
-        }
-
-        function getAdminPassword() {
-            var saved = safeGetStorage(KEYS.password);
-            return saved && saved.length >= 4 ? saved : DEFAULT_ADMIN_PASS;
-        }
-
-        function getActiveLogoSrc() {
-            var custom = (safeGetStorage(KEYS.customLogo) || '').trim();
-            return custom || DEFAULT_LOGO_DATA_URL;
-        }
-
-        function applyBrandLogoSrc(src) {
-            var effectiveSrc = (src || '').trim() || DEFAULT_LOGO_DATA_URL;
-            var fallbackAttempted = false;
-            var imgs = document.querySelectorAll('img[data-brand-logo]');
-            imgs.forEach(function (img) {
-                var wrapper = img.parentElement;
-                var fallback = wrapper ? wrapper.querySelector('[data-brand-fallback]') : null;
-
-                function showFallback() {
-                    if (effectiveSrc !== DEFAULT_LOGO_DATA_URL && !fallbackAttempted) {
-                        fallbackAttempted = true;
-                        effectiveSrc = DEFAULT_LOGO_DATA_URL;
-                        img.setAttribute('src', DEFAULT_LOGO_DATA_URL);
-                        return;
-                    }
-                    img.removeAttribute('src');
-                    img.classList.add('hidden');
-                    if (fallback) fallback.classList.remove('hidden');
-                }
-
-                function showImage() {
-                    img.classList.remove('hidden');
-                    if (fallback) fallback.classList.add('hidden');
-                }
-
-                img.onload = showImage;
-                img.onerror = showFallback;
-                img.setAttribute('src', effectiveSrc);
-                showImage();
-            });
-
-            var faviconLink = document.getElementById('dynamicFavicon');
-            if (faviconLink) {
-                var isPng = effectiveSrc.indexOf('data:image/png') === 0 || /\.png(\?|$)/i.test(effectiveSrc);
-                var isWebp = effectiveSrc.indexOf('data:image/webp') === 0 || /\.webp(\?|$)/i.test(effectiveSrc);
-                var isSvg = effectiveSrc.indexOf('data:image/svg+xml') === 0 || /\.svg(\?|$)/i.test(effectiveSrc);
-                faviconLink.setAttribute('type', isSvg ? 'image/svg+xml' : (isWebp ? 'image/webp' : (isPng ? 'image/png' : 'image/jpeg')));
-                faviconLink.setAttribute('href', effectiveSrc);
-            }
-        }
-
-        function syncLogoEditorUI() {
-            var custom = (safeGetStorage(KEYS.customLogo) || '').trim();
-            var urlInput = document.getElementById('logoUrlInput');
-            var hint = document.getElementById('logoSourceHint');
-            if (urlInput) {
-                urlInput.value = /^https?:\/\//i.test(custom) ? custom : '';
-            }
-            if (hint) {
-                if (!custom) {
-                    hint.textContent = 'المصدر: الصورة الأصلية المدمجة (TL)';
-                } else if (custom.indexOf('data:image/') === 0) {
-                    hint.textContent = 'المصدر: صورة مرفوعة من الجهاز';
-                } else {
-                    hint.textContent = 'المصدر: رابط مباشر (URL)';
-                }
-            }
+        function extractSubjectName(lec) {
+            if (lec.subject && String(lec.subject).trim()) return String(lec.subject).trim();
+            var parts = String(lec.name || '').split(' - ');
+            return (parts[0] || lec.name || 'مادة عامة').trim();
         }
 
         function initBrandLogo() {
-            // إبقاء اللوغو المرفوع أو الرابط المحفوظ إن وُجد، وإلا استخدام المسار الافتراضي
-            applyBrandLogoSrc(getActiveLogoSrc());
-            syncLogoEditorUI();
-        }
-
-        function resetToOriginalLogo(message) {
-            safeRemoveStorage(KEYS.customLogo);
-            initBrandLogo();
-            showToast(message || 'تم وضع الصورة الأصلية للوغو');
+            var src = (localStorage.getItem(KEYS.customLogo) || '').trim() || DEFAULT_LOGO_DATA_URL;
+            document.querySelectorAll('img[data-brand-logo]').forEach(function (img) {
+                var fallback = img.parentElement ? img.parentElement.querySelector('[data-brand-fallback]') : null;
+                img.onload = function () { img.classList.remove('hidden'); if (fallback) fallback.classList.add('hidden'); };
+                img.onerror = function () { img.classList.add('hidden'); if (fallback) fallback.classList.remove('hidden'); };
+                img.src = src;
+            });
+            var fav = document.getElementById('dynamicFavicon');
+            if (fav) fav.href = src;
         }
 
         function sanitizeLecture(raw) {
-            return {
+            var lec = {
                 id: String(raw.id || ('lec_' + Math.random().toString(36).slice(2, 8))),
-                name: String(raw.name || 'محاضرة').trim(),
+                subject: String(raw.subject || '').trim(),
+                name: String(raw.name || raw.subject || 'محاضرة').trim(),
                 lectureNumber: String(raw.lectureNumber || raw.number || '1').trim() || '1',
                 year: ['السنة الأولى', 'السنة الثانية', 'السنة الثالثة', 'السنة الرابعة'].indexOf(raw.year) >= 0 ? raw.year : 'السنة الأولى',
                 semester: (raw.semester === 'فصل ثاني') ? 'فصل ثاني' : 'فصل أول',
@@ -956,235 +553,205 @@
                 popular: Boolean(raw.popular),
                 updated: Boolean(raw.updated)
             };
+            if (!lec.subject) lec.subject = extractSubjectName(lec);
+            return lec;
+        }
+
+        function normalizeImportedPayload(parsed) {
+            if (!parsed || typeof parsed !== 'object') return null;
+            if (Array.isArray(parsed.lectures)) {
+                return { lectures: parsed.lectures.map(sanitizeLecture), settings: parsed.settings || null };
+            }
+            if (parsed.db && typeof parsed.db === 'object') {
+                var converted = [];
+                var yearMap = {
+                    year1: 'السنة الأولى', year2: 'السنة الثانية',
+                    year3_tour: 'السنة الثالثة', year3_hotel: 'السنة الثالثة',
+                    year4_tour: 'السنة الرابعة', year4_hotel: 'السنة الرابعة'
+                };
+                function pushItems(arr, yearKey, semesterLabel) {
+                    if (!Array.isArray(arr)) return;
+                    var yearLabel = yearMap[yearKey] || 'السنة الأولى';
+                    var trackTag = yearKey.indexOf('_tour') > -1 ? ' (سياحة)' : (yearKey.indexOf('_hotel') > -1 ? ' (فندقة)' : '');
+                    arr.forEach(function (item, idx) {
+                        if (!item || typeof item !== 'object') return;
+                        var subj = String(item.subject || item.name || 'مادة عامة').trim() + trackTag;
+                        var name = String(item.name || subj).trim();
+                        var numMatch = name.match(/محاضرة\s*([0-9+\-]+)/);
+                        converted.push(sanitizeLecture({
+                            id: 'old_' + semesterLabel + '_' + yearKey + '_' + idx,
+                            subject: subj, name: name,
+                            lectureNumber: numMatch ? numMatch[1] : String(idx + 1),
+                            year: yearLabel, semester: semesterLabel,
+                            type: item.type === 'عملي' ? 'عملي' : 'نظري',
+                            pages: item.pages || 1, price: item.price || 0,
+                            updated: semesterLabel === 'فصل أول'
+                        }));
+                    });
+                }
+                Object.keys(parsed.db).forEach(function (k) {
+                    if (k === 'sem1' && parsed.db.sem1) Object.keys(parsed.db.sem1).forEach(function (yk) { pushItems(parsed.db.sem1[yk], yk, 'فصل أول'); });
+                    else if (k === 'sem2' && parsed.db.sem2) Object.keys(parsed.db.sem2).forEach(function (yk) { pushItems(parsed.db.sem2[yk], yk, 'فصل ثاني'); });
+                    else pushItems(parsed.db[k], k, 'فصل أول');
+                });
+                var importedSettings = {};
+                if (typeof parsed.defaultPagePrice === 'number') importedSettings.paperPrice = parsed.defaultPagePrice;
+                if (typeof parsed.pageCostPrice === 'number') importedSettings.coverPrice = parsed.pageCostPrice;
+                return { lectures: converted, settings: importedSettings };
+            }
+            return null;
         }
 
         function loadState() {
-            var parsedSettings = safeParseJSON(safeGetStorage(KEYS.settings), null);
-            settings = Object.assign({}, DEFAULT_SETTINGS, (parsedSettings && typeof parsedSettings === 'object') ? parsedSettings : {});
-
-            var parsedLectures = safeParseJSON(safeGetStorage(KEYS.lectures), null);
-            lectures = Array.isArray(parsedLectures) && parsedLectures.length > 0
-                ? parsedLectures.map(sanitizeLecture)
-                : DEFAULT_LECTURES.slice();
-
-            var parsedCart = safeParseJSON(safeGetStorage(KEYS.cart), []);
-            cart = Array.isArray(parsedCart) ? parsedCart.filter(function (item) {
-                return item && typeof item.id === 'string' && Number(item.qty) > 0;
-            }) : [];
+            try {
+                var s = JSON.parse(localStorage.getItem(KEYS.settings) || 'null');
+                if (s) settings = Object.assign({}, DEFAULT_SETTINGS, s);
+                var l = JSON.parse(localStorage.getItem(KEYS.lectures) || 'null');
+                if (Array.isArray(l) && l.length) lectures = l.map(sanitizeLecture);
+                var c = JSON.parse(localStorage.getItem(KEYS.cart) || '[]');
+                if (Array.isArray(c)) cart = c;
+                var d = JSON.parse(localStorage.getItem(KEYS.debts) || '[]');
+                if (Array.isArray(d)) debts = d;
+                var inv = JSON.parse(localStorage.getItem('tourism_lib_inv_clean_v1') || '[]');
+                if (Array.isArray(inv)) inventory = inv;
+            } catch (e) {}
         }
 
-        function persistLectures() { safeSetStorage(KEYS.lectures, JSON.stringify(lectures)); }
-        function persistCart() { safeSetStorage(KEYS.cart, JSON.stringify(cart)); }
-        function persistSettings() { safeSetStorage(KEYS.settings, JSON.stringify(settings)); }
+        function persistLectures() { try { localStorage.setItem(KEYS.lectures, JSON.stringify(lectures)); } catch (e) {} }
+        function persistCart() { try { localStorage.setItem(KEYS.cart, JSON.stringify(cart)); } catch (e) {} }
+        function persistSettings() { try { localStorage.setItem(KEYS.settings, JSON.stringify(settings)); } catch (e) {} }
+        function persistDebts() { try { localStorage.setItem(KEYS.debts, JSON.stringify(debts)); } catch (e) {} }
+        function persistInventory() { try { localStorage.setItem('tourism_lib_inv_clean_v1', JSON.stringify(inventory)); } catch (e) {} }
+        function updateActiveFilterButtons() {
+            document.querySelectorAll('.year-btn').forEach(function (btn) {
+                var active = btn.getAttribute('data-year') === filters.year;
+                btn.className = 'year-btn px-3.5 py-2 sm:py-1.5 rounded-xl text-xs transition whitespace-nowrap ' + (active ? 'font-extrabold bg-navy-900 text-white' : 'font-bold bg-slate-100 text-slate-700 hover:bg-slate-200');
+            });
+            document.querySelectorAll('.sem-btn').forEach(function (btn) {
+                var active = btn.getAttribute('data-semester') === filters.semester;
+                btn.className = 'sem-btn px-3 py-1.5 sm:py-1 rounded-xl text-xs transition whitespace-nowrap ' + (active ? 'font-extrabold bg-royal-700 text-white' : 'font-bold bg-slate-100 text-slate-700 hover:bg-slate-200');
+            });
+            document.querySelectorAll('.type-btn').forEach(function (btn) {
+                var active = btn.getAttribute('data-type') === filters.type;
+                btn.className = 'type-btn px-3 py-1.5 sm:py-1 rounded-xl text-xs transition whitespace-nowrap ' + (active ? 'font-extrabold bg-royal-700 text-white' : 'font-bold bg-slate-100 text-slate-700 hover:bg-slate-200');
+            });
+        }
 
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+        function renderYearSubjectsBar() {
+            if (filters.year === 'الكل') { el.yearSubjectsBar.classList.add('hidden'); el.yearSubjectsBar.classList.remove('flex'); return; }
+            var yearLectures = lectures.filter(function (l) {
+                if (l.year !== filters.year) return false;
+                if (filters.semester !== 'الكل' && l.semester !== filters.semester) return false;
+                if (filters.type !== 'الكل' && l.type !== filters.type) return false;
+                return true;
+            });
+            var counts = {};
+            yearLectures.forEach(function (l) { var subj = extractSubjectName(l); counts[subj] = (counts[subj] || 0) + 1; });
+            var subjects = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b, 'ar'); });
+
+            el.yearSubjectsTitle.textContent = 'مواد ' + filters.year + ' (' + subjects.length + '):';
+            var html = '<button type="button" data-subject="الكل" class="subj-chip px-3 py-1.5 rounded-xl text-xs font-extrabold transition ' + (filters.subject === 'الكل' ? 'bg-royal-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">كل المواد (' + yearLectures.length + ')</button>';
+            subjects.forEach(function (subj) {
+                var active = filters.subject === subj;
+                html += '<button type="button" data-subject="' + escapeHtml(subj) + '" class="subj-chip px-3 py-1.5 rounded-xl text-xs transition ' + (active ? 'font-extrabold bg-navy-900 text-white shadow-xs' : 'font-bold bg-blue-50 text-royal-800 border border-blue-200 hover:bg-blue-100') + '">' + escapeHtml(subj) + ' <span class="opacity-75">(' + counts[subj] + ')</span></button>';
+            });
+            el.yearSubjectsList.innerHTML = html;
+            el.yearSubjectsBar.classList.remove('hidden');
+            el.yearSubjectsBar.classList.add('flex');
+        }
+
+        function sortList(arr) {
+            var copy = arr.slice();
+            if (filters.sortBy === 'price_asc') copy.sort(function (a, b) { return a.price - b.price; });
+            else if (filters.sortBy === 'price_desc') copy.sort(function (a, b) { return b.price - a.price; });
+            else if (filters.sortBy === 'pages_desc') copy.sort(function (a, b) { return b.pages - a.pages; });
+            else if (filters.sortBy === 'popular_first') copy.sort(function (a, b) { return (b.popular ? 1 : 0) - (a.popular ? 1 : 0) || a.name.localeCompare(b.name, 'ar'); });
+            else copy.sort(function (a, b) { return a.name.localeCompare(b.name, 'ar'); });
+            return copy;
         }
 
         function renderLectures() {
+            updateActiveFilterButtons();
+            renderYearSubjectsBar();
+
             var q = filters.search.trim().toLowerCase();
             var list = lectures.filter(function (lec) {
                 if (filters.year !== 'الكل' && lec.year !== filters.year) return false;
+                if (filters.subject !== 'الكل' && extractSubjectName(lec) !== filters.subject) return false;
                 if (filters.semester !== 'الكل' && lec.semester !== filters.semester) return false;
                 if (filters.type !== 'الكل' && lec.type !== filters.type) return false;
                 if (filters.popularOnly && !lec.popular) return false;
-                if (q && lec.name.toLowerCase().indexOf(q) === -1) return false;
+                if (q && (lec.name.toLowerCase().indexOf(q) === -1 && extractSubjectName(lec).toLowerCase().indexOf(q) === -1)) return false;
                 return true;
             });
 
             el.resultsCount.textContent = String(list.length);
             el.lecturesGrid.innerHTML = '';
+            if (list.length === 0) { el.emptyState.classList.remove('hidden'); return; }
+            el.emptyState.classList.add('hidden');
 
-            if (list.length === 0) {
-                el.emptyState.classList.remove('hidden');
+            if (filters.year !== 'الكل') {
+                var bySubject = {};
+                list.forEach(function (lec) { var subj = extractSubjectName(lec); if (!bySubject[subj]) bySubject[subj] = []; bySubject[subj].push(lec); });
+                Object.keys(bySubject).sort(function (a, b) { return a.localeCompare(b, 'ar'); }).forEach(function (subj) {
+                    var items = sortList(bySubject[subj]);
+                    var section = document.createElement('div');
+                    section.className = 'bg-white/90 rounded-3xl border border-slate-200/90 shadow-sm p-4 sm:p-5 space-y-3.5 animate-fade-in';
+                    section.innerHTML =
+                        '<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">' +
+                            '<div class="flex items-center gap-2.5"><span class="w-2.5 h-6 rounded-full bg-royal-700"></span><h2 class="text-base sm:text-lg font-extrabold text-navy-900">' + escapeHtml(subj) + '</h2><span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-blue-50 text-royal-800 border border-blue-200">' + items.length + ' محاضرة</span></div>' +
+                            (filters.subject === 'الكل'
+                                ? '<button type="button" data-focus-subject="' + escapeHtml(subj) + '" class="focus-subj-btn text-xs font-extrabold text-royal-700 hover:underline">عرض هذه المادة فقط</button>'
+                                : '<button type="button" data-focus-subject="الكل" class="focus-subj-btn text-xs font-extrabold text-slate-600 hover:underline">العودة لكل مواد السنة</button>') +
+                        '</div>';
+                    var subGrid = document.createElement('div');
+                    subGrid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+                    items.forEach(function (lec) { subGrid.appendChild(buildLectureCard(lec)); });
+                    section.appendChild(subGrid);
+                    el.lecturesGrid.appendChild(section);
+                });
                 return;
             }
-            el.emptyState.classList.add('hidden');
 
             var yearOrder = ['السنة الأولى', 'السنة الثانية', 'السنة الثالثة', 'السنة الرابعة'];
             var grouped = {};
             yearOrder.forEach(function (y) { grouped[y] = []; });
-
-            list.forEach(function (lec) {
-                if (!grouped[lec.year]) grouped[lec.year] = [];
-                grouped[lec.year].push(lec);
-            });
-
-            renderYearSubjectsBar();
-
+            list.forEach(function (lec) { if (!grouped[lec.year]) grouped[lec.year] = []; grouped[lec.year].push(lec); });
             yearOrder.forEach(function (yearName) {
-                var yearItems = grouped[yearName] || [];
+                var yearItems = sortList(grouped[yearName] || []);
                 if (yearItems.length === 0) return;
-
-                // فرز المواد داخل السنة حسب اختيار المستخدم
-                yearItems.sort(function (a, b) {
-                    if (filters.sortBy === 'price_asc') return a.price - b.price || a.name.localeCompare(b.name, 'ar');
-                    if (filters.sortBy === 'price_desc') return b.price - a.price || a.name.localeCompare(b.name, 'ar');
-                    if (filters.sortBy === 'pages_desc') return b.pages - a.pages || a.name.localeCompare(b.name, 'ar');
-                    if (filters.sortBy === 'popular_first') {
-                        if (Boolean(b.popular) !== Boolean(a.popular)) return b.popular ? 1 : -1;
-                        return a.name.localeCompare(b.name, 'ar');
-                    }
-                    var byName = a.name.localeCompare(b.name, 'ar');
-                    if (byName !== 0) return byName;
-                    var bySem = a.semester.localeCompare(b.semester, 'ar');
-                    if (bySem !== 0) return bySem;
-                    return a.type.localeCompare(b.type, 'ar');
-                });
-
                 var section = document.createElement('div');
                 section.className = 'space-y-3.5 animate-fade-in';
-
-                var header = document.createElement('div');
-                header.className = 'flex items-center justify-between gap-2 px-1';
-                header.innerHTML =
-                    '<div class="flex items-center gap-2.5">' +
-                        '<span class="w-2.5 h-6 rounded-full bg-navy-900"></span>' +
-                        '<h2 class="text-base sm:text-lg font-extrabold text-navy-900">' + yearName + '</h2>' +
-                        '<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700">' + yearItems.length + ' مادة</span>' +
-                    '</div>';
-                section.appendChild(header);
-
+                section.innerHTML = '<div class="flex items-center gap-2.5 px-1"><span class="w-2.5 h-6 rounded-full bg-navy-900"></span><h2 class="text-base sm:text-lg font-extrabold text-navy-900">' + yearName + '</h2><span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700">' + yearItems.length + ' محاضرة</span></div>';
                 var subGrid = document.createElement('div');
                 subGrid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5';
-
-                yearItems.forEach(function (lec) {
-                    var cartItem = cart.find(function (c) { return c.id === lec.id; });
-                    var card = document.createElement('article');
-                    card.setAttribute('data-detail-id', lec.id);
-                    card.className = 'lecture-card cursor-pointer bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-royal-700/40 transition p-5 flex flex-col justify-between animate-fade-in';
-
-                    var badges = [
-                        '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-blue-50 text-royal-800 border border-blue-200">' + lec.year + '</span>',
-                        '<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-navy-900 text-white">محاضرة #' + escapeHtml(lec.lectureNumber || '1') + '</span>',
-                        '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">' + lec.semester + '</span>',
-                        '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg ' + (lec.type === 'عملي' ? 'bg-purple-50 text-purple-800 border-purple-200' : 'bg-indigo-50 text-indigo-800 border-indigo-200') + ' border">' + lec.type + '</span>'
-                    ];
-                    if (lec.popular) badges.push('<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 border border-amber-200"><i class="fa-solid fa-fire ml-1"></i>الأكثر طلباً</span>');
-                    if (lec.updated) badges.push('<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200"><i class="fa-solid fa-sparkles ml-1"></i>محدّث للفصل الحالي</span>');
-
-                    card.innerHTML =
-                        '<div>' +
-                            '<div class="flex flex-wrap gap-1.5 mb-3">' + badges.join('') + '</div>' +
-                            '<h3 class="text-base sm:text-lg font-extrabold text-navy-900 mb-2">' + escapeHtml(lec.name) + '</h3>' +
-                            '<div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-4">' +
-                                '<span><i class="fa-regular fa-file-lines ml-1"></i>' + lec.pages + ' صفحة</span>' +
-                                '<button type="button" data-share-id="' + lec.id + '" class="share-btn text-royal-700 hover:text-royal-800 flex items-center gap-1">' +
-                                    '<i class="fa-solid fa-share-nodes"></i><span>مشاركة سريعة</span>' +
-                                '</button>' +
-                            '</div>' +
-                        '</div>' +
-                        '<div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">' +
-                            '<div>' +
-                                '<span class="block text-[11px] text-slate-400 font-semibold">السعر</span>' +
-                                '<span class="text-base font-extrabold text-royal-700">' + formatPrice(lec.price) + '</span>' +
-                            '</div>' +
-                            '<button type="button" data-add-id="' + lec.id + '" class="add-cart-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 ' +
-                                (cartItem ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-navy-900 hover:bg-navy-800 text-white') + '">' +
-                                '<i class="fa-solid ' + (cartItem ? 'fa-check' : 'fa-cart-plus') + '"></i>' +
-                                '<span>' + (cartItem ? ('في السلة (' + cartItem.qty + ')') : 'إضافة إلى السلة') + '</span>' +
-                            '</button>' +
-                        '</div>';
-
-                    subGrid.appendChild(card);
-                });
-
+                yearItems.forEach(function (lec) { subGrid.appendChild(buildLectureCard(lec)); });
                 section.appendChild(subGrid);
                 el.lecturesGrid.appendChild(section);
             });
         }
 
-        function renderYearSubjectsBar() {
-            var bar = document.getElementById('yearSubjectsBar');
-            var title = document.getElementById('yearSubjectsTitle');
-            var listEl = document.getElementById('yearSubjectsList');
-            if (!bar || !title || !listEl) return;
-
-            if (filters.year === 'الكل') {
-                bar.classList.add('hidden');
-                bar.classList.remove('flex');
-                listEl.innerHTML = '';
-                return;
-            }
-
-            var yearLectures = lectures
-                .filter(function (lec) { return lec.year === filters.year; })
-                .sort(function (a, b) { return a.name.localeCompare(b.name, 'ar'); });
-
-            title.textContent = 'مواد ' + filters.year + ':';
-            listEl.innerHTML = '';
-
-            if (yearLectures.length === 0) {
-                listEl.innerHTML = '<span class="text-xs font-semibold text-slate-400">لا توجد مواد مسجلة لهذه السنة</span>';
-            } else {
-                var allBtn = document.createElement('button');
-                allBtn.type = 'button';
-                var isAllSelected = !filters.search.trim();
-                allBtn.className = 'px-3 py-1 rounded-xl text-xs font-extrabold transition ' +
-                    (isAllSelected ? 'bg-royal-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
-                allBtn.textContent = 'كل المواد (' + yearLectures.length + ')';
-                allBtn.addEventListener('click', function () {
-                    filters.search = '';
-                    el.searchInput.value = '';
-                    el.clearSearchBtn.classList.add('hidden');
-                    renderLectures();
-                });
-                listEl.appendChild(allBtn);
-
-                yearLectures.forEach(function (lec) {
-                    var btn = document.createElement('button');
-                    var isSelected = filters.search.trim().toLowerCase() === lec.name.toLowerCase();
-                    btn.type = 'button';
-                    btn.className = 'px-3 py-1 rounded-xl text-xs font-bold border transition ' +
-                        (isSelected
-                            ? 'bg-emerald-600 text-white border-emerald-600'
-                            : 'bg-blue-50/80 text-royal-800 border-blue-200 hover:bg-blue-100');
-                    btn.textContent = lec.name + ' • ' + lec.semester;
-                    btn.addEventListener('click', function () {
-                        filters.search = lec.name;
-                        el.searchInput.value = lec.name;
-                        el.clearSearchBtn.classList.remove('hidden');
-                        renderLectures();
-                    });
-                    listEl.appendChild(btn);
-                });
-            }
-
-            bar.classList.remove('hidden');
-            bar.classList.add('flex');
-        }
-
-        function fallbackCopy(text) {
-            try {
-                var ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.focus();
-                ta.select();
-                var ok = document.execCommand('copy');
-                document.body.removeChild(ta);
-                showToast(ok ? 'تم نسخ النص المختصر للمشاركة' : 'تعذر النسخ التلقائي', !ok);
-            } catch (e) {
-                showToast('تعذر النسخ التلقائي', true);
-            }
-        }
-
-        function copyToClipboardSafe(text) {
-            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-                navigator.clipboard.writeText(text).then(function () {
-                    showToast('تم نسخ النص المختصر للمشاركة');
-                }).catch(function () {
-                    fallbackCopy(text);
-                });
-            } else {
-                fallbackCopy(text);
-            }
+        function buildLectureCard(lec) {
+            var cartItem = cart.find(function (c) { return c.id === lec.id; });
+            var card = document.createElement('article');
+            card.className = 'bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-royal-700/40 transition p-5 flex flex-col justify-between';
+            card.innerHTML =
+                '<div>' +
+                    '<div class="flex flex-wrap gap-1.5 mb-3">' +
+                        '<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-navy-900 text-white">محاضرة #' + escapeHtml(lec.lectureNumber || '1') + '</span>' +
+                        '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">' + lec.semester + '</span>' +
+                        '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">' + lec.type + '</span>' +
+                    '</div>' +
+                    '<h3 class="text-base font-extrabold text-navy-900 mb-2">' + escapeHtml(lec.name) + '</h3>' +
+                    '<div class="text-xs font-bold text-slate-500 mb-4"><i class="fa-regular fa-file-lines ml-1"></i>' + lec.pages + ' صفحة</div>' +
+                '</div>' +
+                '<div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">' +
+                    '<div><span class="block text-[11px] text-slate-400 font-semibold">السعر</span><span class="text-base font-extrabold text-royal-700">' + formatPrice(lec.price) + '</span></div>' +
+                    '<button type="button" data-add-id="' + lec.id + '" class="add-cart-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ' + (cartItem ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-navy-900 hover:bg-navy-800 text-white') + '">' +
+                        (cartItem ? ('في السلة (' + cartItem.qty + ')') : 'إضافة إلى السلة') +
+                    '</button>' +
+                '</div>';
+            return card;
         }
 
         function addToCart(id) {
@@ -1193,89 +760,28 @@
             var existing = cart.find(function (c) { return c.id === id; });
             if (existing) existing.qty += 1;
             else cart.push({ id: lec.id, qty: 1 });
-            persistCart();
-            updateCartUI();
-            renderLectures();
+            persistCart(); updateCartUI(); renderLectures();
             showToast('تمت إضافة "' + lec.name + '" إلى السلة');
         }
 
-        var activeDetailLectureId = null;
-
-        function openLectureDetailModal(id) {
-            var lec = lectures.find(function (l) { return l.id === id; });
-            if (!lec) return;
-            activeDetailLectureId = lec.id;
-
-            var modal = document.getElementById('lectureDetailModal');
-            var yearSemType = document.getElementById('detailYearSemType');
-            var nameEl = document.getElementById('detailLectureName');
-            var numEl = document.getElementById('detailLectureNumber');
-            var pagesEl = document.getElementById('detailLecturePages');
-            var priceEl = document.getElementById('detailLecturePrice');
-            var addBtn = document.getElementById('detailAddCartBtn');
-
-            if (yearSemType) yearSemType.textContent = lec.year + ' • ' + lec.semester + ' • ' + lec.type;
-            if (nameEl) nameEl.textContent = lec.name;
-            if (numEl) numEl.textContent = '#' + (lec.lectureNumber || '1');
-            if (pagesEl) pagesEl.textContent = lec.pages + ' صفحة';
-            if (priceEl) priceEl.textContent = formatPrice(lec.price);
-
-            if (addBtn) {
-                var inCart = cart.find(function (c) { return c.id === lec.id; });
-                addBtn.innerHTML = '<i class="fa-solid ' + (inCart ? 'fa-check' : 'fa-cart-plus') + '"></i><span>' +
-                    (inCart ? ('في السلة (' + inCart.qty + ') — إضافة نسخة') : 'إضافة إلى السلة') + '</span>';
-            }
-
-            if (modal) modal.classList.remove('hidden');
-        }
-
-        function closeLectureDetailModal() {
-            var modal = document.getElementById('lectureDetailModal');
-            if (modal) modal.classList.add('hidden');
-            activeDetailLectureId = null;
-        }
-
         function computeBreakdown() {
-            var totalItems = 0;
-            var subtotal = 0;
-            var validCart = [];
-
+            var totalItems = 0, subtotal = 0, validCart = [];
             cart.forEach(function (item) {
                 var lec = lectures.find(function (l) { return l.id === item.id; });
                 if (!lec) return;
                 var qty = Math.max(1, parseInt(item.qty, 10) || 1);
-                totalItems += qty;
-                subtotal += lec.price * qty;
+                totalItems += qty; subtotal += lec.price * qty;
                 validCart.push({ lecture: lec, qty: qty });
             });
-
-            var colorMode = el.printColorSelect.value === 'color' ? 'color' : 'bw';
-            var bindingMode = el.bindingTypeSelect.value;
-
-            var colorAddon = colorMode === 'color' ? roundSYP(settings.colorAddon) * totalItems : 0;
-            var bindingAddon = bindingMode === 'spiral'
-                ? roundSYP(settings.spiralAddon) * totalItems
-                : (bindingMode === 'thermal' ? roundSYP(settings.thermalAddon) * totalItems : 0);
-
+            var colorAddon = el.printColorSelect.value === 'color' ? roundSYP(settings.colorAddon) * totalItems : 0;
+            var bindingAddon = el.bindingTypeSelect.value === 'spiral' ? roundSYP(settings.spiralAddon) * totalItems : (el.bindingTypeSelect.value === 'thermal' ? roundSYP(settings.thermalAddon) * totalItems : 0);
             var addonTotal = roundSYP(colorAddon + bindingAddon);
             var minItems = Math.max(2, parseInt(settings.bundleMinItems, 10) || 4);
             var discountPct = Math.min(80, Math.max(0, Number(settings.bundleDiscountPct) || 0));
             var qualifies = totalItems >= minItems && discountPct > 0;
             var discountAmount = qualifies ? roundSYP((subtotal + addonTotal) * (discountPct / 100)) : 0;
             var finalTotal = Math.max(0, roundSYP(subtotal + addonTotal - discountAmount));
-
-            return {
-                validCart: validCart,
-                totalItems: totalItems,
-                subtotal: roundSYP(subtotal),
-                addonTotal: addonTotal,
-                colorLabel: colorMode === 'color' ? 'ملون' : 'أبيض وأسود',
-                bindingLabel: bindingMode === 'spiral' ? 'سلك' : (bindingMode === 'thermal' ? 'حراري' : 'بدون'),
-                qualifies: qualifies,
-                discountPct: discountPct,
-                discountAmount: discountAmount,
-                finalTotal: finalTotal
-            };
+            return { validCart: validCart, totalItems: totalItems, subtotal: roundSYP(subtotal), addonTotal: addonTotal, qualifies: qualifies, discountPct: discountPct, discountAmount: discountAmount, finalTotal: finalTotal };
         }
 
         function updateCartUI() {
@@ -1284,319 +790,105 @@
             el.cartCountBottom.textContent = String(b.totalItems);
             el.cartTotalBottom.textContent = formatPrice(b.finalTotal);
             el.floatingCartBar.classList.toggle('hidden', b.totalItems === 0);
-
             el.cartSubtotalText.textContent = formatPrice(b.subtotal);
             el.cartAddonText.textContent = formatPrice(b.addonTotal);
             el.cartTotalText.textContent = formatPrice(b.finalTotal);
-
+            var pmSelect = document.getElementById('paymentMethodSelect');
+            var scBox = document.getElementById('shamCashCheckoutBox');
+            if (pmSelect && scBox) {
+                var isSham = pmSelect.value === 'شام كاش (ShamCash)' && (settings.shamCashAccount || settings.shamCashNote);
+                scBox.classList.toggle('hidden', !isSham);
+                document.getElementById('shamCashAccountText').textContent = settings.shamCashAccount ? ('الحساب: ' + settings.shamCashAccount) : '';
+                document.getElementById('shamCashNoteText').textContent = settings.shamCashNote || '';
+                var staffEl = document.getElementById('activeStaffCheckoutText');
+                if (staffEl) staffEl.textContent = settings.activeStaff ? ('الموظف المسؤول: ' + settings.activeStaff) : '';
+            }
+            el.bundleDiscountRow.classList.toggle('hidden', !b.qualifies);
             if (b.qualifies) {
-                el.bundleDiscountRow.classList.remove('hidden');
                 el.bundleDiscountLabel.textContent = 'خصم باقة (' + b.discountPct + '%):';
                 el.cartDiscountText.textContent = '-' + formatPrice(b.discountAmount);
-            } else {
-                el.bundleDiscountRow.classList.add('hidden');
             }
-
-            el.cartItemsContainer.innerHTML = '';
-            if (b.validCart.length === 0) {
-                el.cartItemsContainer.innerHTML = '<div class="text-center py-8 text-xs font-bold text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">السلة فارغة حالياً</div>';
-                return;
-            }
-
-            b.validCart.forEach(function (entry) {
-                var lec = entry.lecture;
-                var row = document.createElement('div');
-                row.className = 'flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200';
-                row.innerHTML =
-                    '<div class="min-w-0">' +
-                        '<p class="text-xs sm:text-sm font-extrabold text-navy-900 truncate">' + escapeHtml(lec.name) + '</p>' +
-                        '<p class="text-[11px] text-slate-500 font-semibold">' + lec.year + ' • ' + lec.semester + ' • ' + lec.type + ' • ' + formatPrice(lec.price * entry.qty) + '</p>' +
-                    '</div>' +
-                    '<div class="flex items-center gap-1.5 shrink-0">' +
-                        '<button type="button" data-qty-id="' + lec.id + '" data-delta="-1" class="qty-btn w-7 h-7 rounded-lg bg-white border border-slate-300 font-extrabold text-xs">-</button>' +
-                        '<span class="w-6 text-center text-xs font-extrabold">' + entry.qty + '</span>' +
-                        '<button type="button" data-qty-id="' + lec.id + '" data-delta="1" class="qty-btn w-7 h-7 rounded-lg bg-white border border-slate-300 font-extrabold text-xs">+</button>' +
-                        '<button type="button" data-remove-id="' + lec.id + '" class="remove-btn w-7 h-7 rounded-lg bg-red-50 text-red-600 border border-red-200 text-xs" aria-label="حذف"><i class="fa-solid fa-trash"></i></button>' +
-                    '</div>';
-                el.cartItemsContainer.appendChild(row);
-            });
-        }
-
-        function getNextOrderCode() {
-            var seq = 100;
-            var saved = parseInt(safeGetStorage(KEYS.orderSeq) || '100', 10);
-            if (!isNaN(saved) && saved >= 100) seq = saved + 1;
-            safeSetStorage(KEYS.orderSeq, String(seq));
-            return 'TR-' + seq;
-        }
-
-        function sendOrderWhatsApp() {
-            var b = computeBreakdown();
-            if (b.validCart.length === 0) {
-                showToast('أضف محاضرات إلى السلة أولاً', true);
-                return;
-            }
-            var studentName = el.studentNameInput.value.trim();
-            if (!studentName) {
-                el.studentNameInput.focus();
-                showToast('يرجى إدخال اسم الطالب الكامل', true);
-                return;
-            }
-
-            var deliveryRadio = document.querySelector('input[name="deliveryMethod"]:checked');
-            var deliveryMethod = deliveryRadio ? deliveryRadio.value : 'استلام من المكتبة';
-            var paymentRadio = document.querySelector('input[name="paymentMethod"]:checked');
-            var paymentMethod = paymentRadio ? paymentRadio.value : 'cash';
-            var notes = el.studentNotesInput.value.trim();
-            var orderCode = getNextOrderCode();
-            var sentAt = new Date().toLocaleString('ar-SY', { dateStyle: 'short', timeStyle: 'short' });
-
-            var lines = [
-                'مرحباً مكتبة السياحة، طلب جديد:',
-                'رقم الطلب: ' + orderCode,
-                'الوقت: ' + sentAt,
-                'الاسم: ' + studentName,
-                'الاستلام: ' + deliveryMethod,
-                'الدفع: ' + (paymentMethod === 'shamcash' ? 'تطبيق الشام كاش (بعد التأكيد)' : 'نقداً عند الاستلام'),
-                'الطباعة: ' + b.colorLabel + ' | التجليد: ' + b.bindingLabel,
-                'المحاضرات:'
-            ];
-
-            b.validCart.forEach(function (entry, idx) {
-                var l = entry.lecture;
-                lines.push((idx + 1) + '. ' + l.name + ' - محاضرة #' + (l.lectureNumber || '1') + ' (' + l.year + '/' + l.semester + '/' + l.type + '/' + l.pages + 'ص) ×' + entry.qty + ' = ' + formatPrice(l.price * entry.qty));
-            });
-
-            lines.push('مجموع المحاضرات: ' + formatPrice(b.subtotal));
-            if (b.addonTotal > 0) lines.push('إضافات الطباعة والتجليد: ' + formatPrice(b.addonTotal));
-            if (b.qualifies) lines.push('خصم باقة (' + b.discountPct + '%): -' + formatPrice(b.discountAmount));
-            lines.push('المجموع النهائي: ' + formatPrice(b.finalTotal));
-            if (paymentMethod === 'shamcash') {
-                var scAcc = (settings.shamCashAccount || '').trim();
-                lines.push('حساب الشام كاش المطلوب: ' + (scAcc || 'يرجى تزويدي بالحساب للتأكيد'));
-            }
-            if (notes) lines.push('ملاحظات: ' + notes);
-
-            var base = String.fromCharCode(104, 116, 116, 112, 115, 58, 47, 47, 119, 97, 46, 109, 101, 47);
-            var targetUrl = base + WHATSAPP_PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
-            window.open(targetUrl, '_blank', 'noopener,noreferrer');
-        }
-
-        function syncShamCashUI() {
-            var box = document.getElementById('shamCashBox');
-            var accDisplay = document.getElementById('shamCashAccountDisplay');
-            var noteDisplay = document.getElementById('shamCashNoteDisplay');
-            var checked = document.querySelector('input[name="paymentMethod"]:checked');
-            var isShamCash = checked && checked.value === 'shamcash';
-
-            if (box) box.classList.toggle('hidden', !isShamCash);
-            if (accDisplay) {
-                var acc = (settings.shamCashAccount || '').trim();
-                accDisplay.textContent = acc || 'غير محدد بعد — سيتم تأكيده عبر واتساب';
-            }
-            if (noteDisplay) {
-                noteDisplay.textContent = (settings.shamCashNote || '').trim() || DEFAULT_SETTINGS.shamCashNote;
-            }
-        }
-
-        function syncAdminInputs() {
-            var setVal = function (id, val) {
-                var node = document.getElementById(id);
-                if (node) node.value = val;
-            };
-            setVal('paperPriceInput', settings.paperPrice);
-            setVal('coverPriceInput', settings.coverPrice);
-            setVal('oldRateInput', settings.oldRate);
-            setVal('newRateInput', settings.newRate);
-            setVal('bundleMinInput', settings.bundleMinItems);
-            setVal('bundleDiscountInput', settings.bundleDiscountPct);
-            setVal('colorAddonInput', settings.colorAddon);
-            setVal('spiralAddonInput', settings.spiralAddon);
-            setVal('thermalAddonInput', settings.thermalAddon);
-            setVal('shamCashAccountInput', settings.shamCashAccount || '');
-            setVal('shamCashNoteInput', settings.shamCashNote || DEFAULT_SETTINGS.shamCashNote);
-            setVal('qrUrlInput', settings.publishUrl || (window.location.href.indexOf('http') === 0 ? window.location.href : 'https://example.com/tourism-library'));
-            syncLogoEditorUI();
-            syncShamCashUI();
+            el.cartItemsContainer.innerHTML = b.validCart.length === 0
+                ? '<div class="text-center py-8 text-xs font-bold text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">السلة فارغة حالياً</div>'
+                : b.validCart.map(function (entry) {
+                    var l = entry.lecture;
+                    return '<div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200">' +
+                        '<div class="min-w-0"><p class="text-xs sm:text-sm font-extrabold text-navy-900 truncate">' + escapeHtml(l.name) + '</p><p class="text-[11px] text-slate-500 font-semibold">' + formatPrice(l.price * entry.qty) + '</p></div>' +
+                        '<div class="flex items-center gap-1.5 shrink-0">' +
+                            '<button type="button" data-qty-id="' + l.id + '" data-delta="-1" class="qty-btn w-7 h-7 rounded-lg bg-white border border-slate-300 font-extrabold text-xs">-</button>' +
+                            '<span class="w-6 text-center text-xs font-extrabold">' + entry.qty + '</span>' +
+                            '<button type="button" data-qty-id="' + l.id + '" data-delta="1" class="qty-btn w-7 h-7 rounded-lg bg-white border border-slate-300 font-extrabold text-xs">+</button>' +
+                            '<button type="button" data-remove-id="' + l.id + '" class="remove-btn w-7 h-7 rounded-lg bg-red-50 text-red-600 border border-red-200 text-xs"><i class="fa-solid fa-trash"></i></button>' +
+                        '</div></div>';
+                }).join('');
         }
 
         function renderAdminTable() {
-            el.adminTableBody.innerHTML = '';
-            lectures.forEach(function (lec) {
-                var tr = document.createElement('tr');
-                tr.innerHTML =
+            el.adminTableBody.innerHTML = lectures.map(function (lec) {
+                return '<tr>' +
                     '<td class="px-3.5 py-3 font-extrabold text-navy-900">' + escapeHtml(lec.name) + '</td>' +
-                    '<td class="px-3.5 py-3 font-extrabold text-royal-800">#' + escapeHtml(lec.lectureNumber || '1') + '</td>' +
                     '<td class="px-3.5 py-3 text-slate-600">' + lec.year + '</td>' +
                     '<td class="px-3.5 py-3 text-slate-600">' + lec.semester + '</td>' +
                     '<td class="px-3.5 py-3 text-slate-600">' + lec.type + '</td>' +
                     '<td class="px-3.5 py-3 font-bold">' + lec.pages + '</td>' +
                     '<td class="px-3.5 py-3 font-extrabold text-royal-700">' + formatPrice(lec.price) + '</td>' +
-                    '<td class="px-3.5 py-3 text-center whitespace-nowrap">' +
-                        '<button type="button" data-edit-id="' + lec.id + '" class="edit-lec-btn px-2.5 py-1 rounded-lg bg-blue-50 text-royal-700 font-bold text-xs ml-1">تعديل</button>' +
+                    '<td class="px-3.5 py-3 whitespace-nowrap space-x-1 space-x-reverse">' +
+                        '<button type="button" data-edit-id="' + lec.id + '" class="edit-lec-btn px-2.5 py-1 rounded-lg bg-blue-50 text-royal-700 font-bold text-xs">تعديل</button>' +
                         '<button type="button" data-del-id="' + lec.id + '" class="del-lec-btn px-2.5 py-1 rounded-lg bg-red-50 text-red-600 font-bold text-xs">حذف</button>' +
-                    '</td>';
-                el.adminTableBody.appendChild(tr);
-            });
+                    '</td>' +
+                '</tr>';
+            }).join('');
         }
 
-        function resetLectureForm() {
-            el.editLectureId.value = '';
-            el.lectureForm.reset();
-            document.getElementById('cancelEditBtn').classList.add('hidden');
-            document.getElementById('saveLectureBtn').textContent = 'حفظ المحاضرة';
+        function renderDebts() {
+            el.debtsList.innerHTML = debts.length === 0
+                ? '<p class="text-xs text-slate-400 font-bold">لا توجد ديون مسجلة.</p>'
+                : debts.map(function (d, i) {
+                    return '<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"><span>' + escapeHtml(d.student) + ' — ' + formatPrice(d.amount) + '</span><button type="button" data-debt-idx="' + i + '" class="del-debt-btn text-red-600">تسديد / حذف</button></div>';
+                }).join('');
         }
 
-        function drawQrFallback() {
-            var canvas = document.getElementById('qrCanvas');
-            var input = document.getElementById('qrUrlInput');
-            var caption = document.getElementById('qrCaption');
-            if (!canvas || !input) return;
+        function renderInventory() {
+            var invBox = document.getElementById('inventoryList');
+            if (!invBox) return;
+            invBox.innerHTML = inventory.length === 0
+                ? '<p class="text-xs text-slate-400 font-bold">لا توجد أصناف في المخزون.</p>'
+                : inventory.map(function (item, i) {
+                    return '<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"><span>' + escapeHtml(item.name) + ' — الكمية: ' + item.qty + '</span><button type="button" data-inv-idx="' + i + '" class="del-inv-btn text-red-600">حذف</button></div>';
+                }).join('');
+        }
 
-            var url = (input.value || '').trim() || window.location.href;
-            settings.publishUrl = url;
-            persistSettings();
-            caption.textContent = url;
-
-            var ctx = canvas.getContext('2d');
-            if (!ctx) return;
-            var cells = 21;
-            var size = Math.floor(canvas.width / cells);
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            var hash = 2166136261;
-            for (var i = 0; i < url.length; i++) {
-                hash ^= url.charCodeAt(i);
-                hash = Math.imul(hash, 16777619);
-            }
-
-            function finder(ox, oy) {
-                ctx.fillStyle = '#0f172a';
-                ctx.fillRect(ox * size, oy * size, 7 * size, 7 * size);
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect((ox + 1) * size, (oy + 1) * size, 5 * size, 5 * size);
-                ctx.fillStyle = '#0f172a';
-                ctx.fillRect((ox + 2) * size, (oy + 2) * size, 3 * size, 3 * size);
-            }
-            finder(0, 0);
-            finder(cells - 7, 0);
-            finder(0, cells - 7);
-
-            ctx.fillStyle = '#0f172a';
-            for (var r = 0; r < cells; r++) {
-                for (var c = 0; c < cells; c++) {
-                    var inFinder = (r < 8 && c < 8) || (r < 8 && c >= cells - 8) || (r >= cells - 8 && c < 8);
-                    if (inFinder) continue;
-                    var bit = ((hash >>> ((r * cells + c) % 31)) ^ (r * 11 + c * 5)) & 1;
-                    if (bit) ctx.fillRect(c * size, r * size, size, size);
-                }
-            }
+        function syncPricingInputs() {
+            document.getElementById('setBwPagePrice').value = settings.bwPagePrice || settings.paperPrice || 3;
+            document.getElementById('setColorPagePrice').value = settings.colorPagePrice || 8;
+            document.getElementById('setCoverPrice').value = settings.coverPrice || 0;
+            document.getElementById('setColorAddon').value = settings.colorAddon;
+            document.getElementById('setSpiralAddon').value = settings.spiralAddon;
+            document.getElementById('setThermalAddon').value = settings.thermalAddon;
+            document.getElementById('setBundleMin').value = settings.bundleMinItems;
+            document.getElementById('setBundlePct').value = settings.bundleDiscountPct;
+            document.getElementById('setShamCashAccount').value = settings.shamCashAccount || '';
+            document.getElementById('setActiveStaff').value = settings.activeStaff || '';
+            document.getElementById('setShamCashNote').value = settings.shamCashNote || '';
         }
 
         function bindEvents() {
-            el.searchInput.addEventListener('input', function () {
-                filters.search = el.searchInput.value;
-                el.clearSearchBtn.classList.toggle('hidden', !filters.search.trim());
-                renderLectures();
-            });
-            el.clearSearchBtn.addEventListener('click', function () {
-                el.searchInput.value = '';
-                filters.search = '';
-                el.clearSearchBtn.classList.add('hidden');
-                renderLectures();
-            });
+            el.searchInput.addEventListener('input', function () { filters.search = el.searchInput.value; el.clearSearchBtn.classList.toggle('hidden', !filters.search.trim()); renderLectures(); });
+            el.clearSearchBtn.addEventListener('click', function () { el.searchInput.value = ''; filters.search = ''; el.clearSearchBtn.classList.add('hidden'); renderLectures(); });
 
-            document.querySelectorAll('.year-btn').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    filters.year = btn.getAttribute('data-year');
-                    document.querySelectorAll('.year-btn').forEach(function (b) {
-                        var active = b === btn;
-                        b.className = 'year-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ' + (active ? 'bg-navy-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
-                    });
-                    renderLectures();
-                });
-            });
-
-            document.querySelectorAll('.sem-btn').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    filters.semester = btn.getAttribute('data-semester');
-                    document.querySelectorAll('.sem-btn').forEach(function (b) {
-                        var active = b === btn;
-                        b.className = 'sem-btn px-3 py-1 rounded-xl text-xs font-extrabold transition ' + (active ? 'bg-royal-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
-                    });
-                    renderLectures();
-                });
-            });
-
-            document.querySelectorAll('.type-btn').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    filters.type = btn.getAttribute('data-type');
-                    document.querySelectorAll('.type-btn').forEach(function (b) {
-                        var active = b === btn;
-                        b.className = 'type-btn px-3 py-1 rounded-xl text-xs font-extrabold transition ' + (active ? 'bg-royal-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
-                    });
-                    renderLectures();
-                });
-            });
-
-            el.popularFilterBtn.addEventListener('click', function () {
-                filters.popularOnly = !filters.popularOnly;
-                el.popularFilterBtn.classList.toggle('bg-amber-500', filters.popularOnly);
-                el.popularFilterBtn.classList.toggle('text-white', filters.popularOnly);
-                renderLectures();
-            });
-
-            var sortSelect = document.getElementById('sortLecturesSelect');
-            if (sortSelect) {
-                sortSelect.addEventListener('change', function () {
-                    filters.sortBy = sortSelect.value || 'name_asc';
-                    renderLectures();
-                });
-            }
+            document.querySelectorAll('.year-btn').forEach(function (btn) { btn.addEventListener('click', function () { filters.year = btn.getAttribute('data-year'); filters.subject = 'الكل'; renderLectures(); }); });
+            el.yearSubjectsList.addEventListener('click', function (e) { var chip = e.target.closest('.subj-chip'); if (chip) { filters.subject = chip.getAttribute('data-subject') || 'الكل'; renderLectures(); } });
+            document.querySelectorAll('.sem-btn').forEach(function (btn) { btn.addEventListener('click', function () { filters.semester = btn.getAttribute('data-semester'); renderLectures(); }); });
+            document.querySelectorAll('.type-btn').forEach(function (btn) { btn.addEventListener('click', function () { filters.type = btn.getAttribute('data-type'); renderLectures(); }); });
+            el.popularFilterBtn.addEventListener('click', function () { filters.popularOnly = !filters.popularOnly; renderLectures(); });
+            document.getElementById('sortLecturesSelect').addEventListener('change', function (e) { filters.sortBy = e.target.value; renderLectures(); });
 
             el.lecturesGrid.addEventListener('click', function (e) {
+                var focusBtn = e.target.closest('.focus-subj-btn');
+                if (focusBtn) { filters.subject = focusBtn.getAttribute('data-focus-subject') || 'الكل'; renderLectures(); return; }
                 var addBtn = e.target.closest('.add-cart-btn');
-                if (addBtn) {
-                    addToCart(addBtn.getAttribute('data-add-id'));
-                    return;
-                }
-                var shareBtn = e.target.closest('.share-btn');
-                if (shareBtn) {
-                    var lec = lectures.find(function (l) { return l.id === shareBtn.getAttribute('data-share-id'); });
-                    if (lec) {
-                        copyToClipboardSafe(lec.name + ' - محاضرة #' + (lec.lectureNumber || '1') + ' (' + lec.year + ' - ' + lec.semester + ' - ' + lec.type + ') - ' + formatPrice(lec.price));
-                    }
-                    return;
-                }
-                var card = e.target.closest('.lecture-card');
-                if (card) {
-                    openLectureDetailModal(card.getAttribute('data-detail-id'));
-                }
+                if (addBtn) addToCart(addBtn.getAttribute('data-add-id'));
             });
-
-            var detailBackdrop = document.getElementById('lectureDetailBackdrop');
-            var closeDetailBtn = document.getElementById('closeLectureDetailBtn');
-            var detailAddCartBtn = document.getElementById('detailAddCartBtn');
-            var detailShareBtn = document.getElementById('detailShareBtn');
-            if (detailBackdrop) detailBackdrop.addEventListener('click', closeLectureDetailModal);
-            if (closeDetailBtn) closeDetailBtn.addEventListener('click', closeLectureDetailModal);
-            if (detailAddCartBtn) {
-                detailAddCartBtn.addEventListener('click', function () {
-                    if (!activeDetailLectureId) return;
-                    addToCart(activeDetailLectureId);
-                    openLectureDetailModal(activeDetailLectureId);
-                });
-            }
-            if (detailShareBtn) {
-                detailShareBtn.addEventListener('click', function () {
-                    if (!activeDetailLectureId) return;
-                    var lec = lectures.find(function (l) { return l.id === activeDetailLectureId; });
-                    if (lec) {
-                        copyToClipboardSafe(lec.name + ' - محاضرة #' + (lec.lectureNumber || '1') + ' (' + lec.year + ' - ' + lec.semester + ' - ' + lec.type + ') - ' + formatPrice(lec.price));
-                    }
-                });
-            }
 
             function openCart() { el.cartDrawer.classList.remove('hidden'); }
             function closeCart() { el.cartDrawer.classList.add('hidden'); }
@@ -1604,404 +896,220 @@
             document.getElementById('openCartBtnBottom').addEventListener('click', openCart);
             document.getElementById('closeCartBtn').addEventListener('click', closeCart);
             document.getElementById('cartBackdrop').addEventListener('click', closeCart);
-
+            el.printColorSelect.addEventListener('change', updateCartUI);
+            el.bindingTypeSelect.addEventListener('change', updateCartUI);
+            var pmEl = document.getElementById('paymentMethodSelect');
+            if (pmEl) pmEl.addEventListener('change', updateCartUI);
             el.cartItemsContainer.addEventListener('click', function (e) {
                 var qtyBtn = e.target.closest('.qty-btn');
                 if (qtyBtn) {
-                    var id = qtyBtn.getAttribute('data-qty-id');
-                    var delta = parseInt(qtyBtn.getAttribute('data-delta'), 10) || 0;
-                    var item = cart.find(function (c) { return c.id === id; });
-                    if (item) {
-                        item.qty += delta;
-                        if (item.qty <= 0) cart = cart.filter(function (c) { return c.id !== id; });
-                        persistCart();
-                        updateCartUI();
-                        renderLectures();
-                    }
-                    return;
+                    var item = cart.find(function (c) { return c.id === qtyBtn.getAttribute('data-qty-id'); });
+                    if (item) { item.qty += parseInt(qtyBtn.getAttribute('data-delta'), 10) || 0; if (item.qty <= 0) cart = cart.filter(function (c) { return c.id !== item.id; }); persistCart(); updateCartUI(); renderLectures(); }
                 }
                 var delBtn = e.target.closest('.remove-btn');
-                if (delBtn) {
-                    var rmId = delBtn.getAttribute('data-remove-id');
-                    cart = cart.filter(function (c) { return c.id !== rmId; });
-                    persistCart();
-                    updateCartUI();
-                    renderLectures();
-                }
+                if (delBtn) { cart = cart.filter(function (c) { return c.id !== delBtn.getAttribute('data-remove-id'); }); persistCart(); updateCartUI(); renderLectures(); }
             });
 
-            el.printColorSelect.addEventListener('change', updateCartUI);
-            el.bindingTypeSelect.addEventListener('change', updateCartUI);
-            document.querySelectorAll('input[name="paymentMethod"]').forEach(function (radio) {
-                radio.addEventListener('change', syncShamCashUI);
-            });
-            var copyShamCashBtn = document.getElementById('copyShamCashBtn');
-            if (copyShamCashBtn) {
-                copyShamCashBtn.addEventListener('click', function () {
-                    var acc = (settings.shamCashAccount || '').trim();
-                    if (!acc) {
-                        showToast('لم يتم ضبط حساب الشام كاش بعد من لوحة الإدارة', true);
-                        return;
-                    }
-                    copyToClipboardSafe(acc);
-                });
-            }
-            document.getElementById('sendWhatsappBtn').addEventListener('click', sendOrderWhatsApp);
-
-            document.getElementById('secretLockBtn').addEventListener('click', function () {
-                el.loginErrorMsg.classList.add('hidden');
-                el.adminPassInput.value = '';
-                el.loginModal.classList.remove('hidden');
-                el.adminPassInput.focus();
-            });
+            document.getElementById('secretLockBtn').addEventListener('click', function () { el.loginErrorMsg.classList.add('hidden'); el.adminPassInput.value = ''; el.loginModal.classList.remove('hidden'); });
             document.getElementById('closeLoginBtn').addEventListener('click', function () { el.loginModal.classList.add('hidden'); });
             document.getElementById('loginBackdrop').addEventListener('click', function () { el.loginModal.classList.add('hidden'); });
-
             el.loginForm.addEventListener('submit', function (e) {
                 e.preventDefault();
                 if (el.adminPassInput.value === getAdminPassword()) {
                     el.loginModal.classList.add('hidden');
-                    syncAdminInputs();
-                    renderAdminTable();
-                    drawQrFallback();
+                    syncPricingInputs(); renderAdminTable(); renderDebts(); renderInventory();
                     el.adminModal.classList.remove('hidden');
-                } else {
-                    el.loginErrorMsg.classList.remove('hidden');
-                }
+                } else el.loginErrorMsg.classList.remove('hidden');
             });
-
             document.getElementById('closeAdminBtn').addEventListener('click', function () { el.adminModal.classList.add('hidden'); });
             document.getElementById('adminBackdrop').addEventListener('click', function () { el.adminModal.classList.add('hidden'); });
 
-            document.querySelectorAll('.admin-tab').forEach(function (tabBtn) {
-                tabBtn.addEventListener('click', function () {
-                    var target = tabBtn.getAttribute('data-tab');
-                    document.querySelectorAll('.admin-tab').forEach(function (b) {
-                        var active = b === tabBtn;
-                        b.className = 'admin-tab px-4 py-2.5 rounded-t-xl text-xs sm:text-sm whitespace-nowrap ' +
-                            (active ? 'font-extrabold bg-white text-navy-900 border-t border-x border-slate-200' : 'font-bold text-slate-600 hover:text-navy-900');
+            document.querySelectorAll('.admin-tab').forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    var target = tab.getAttribute('data-admin-tab');
+                    document.querySelectorAll('.admin-tab').forEach(function (t) {
+                        var isActive = t === tab;
+                        t.className = 'admin-tab px-4 py-2.5 rounded-t-xl text-xs whitespace-nowrap ' + (isActive ? 'font-extrabold bg-white text-navy-900 border-t border-x border-slate-200' : 'font-bold text-slate-600 hover:text-navy-900');
                     });
-                    document.querySelectorAll('.admin-panel').forEach(function (p) {
-                        p.classList.toggle('hidden', p.id !== 'tab-' + target);
+                    document.querySelectorAll('.admin-panel').forEach(function (panel) {
+                        panel.classList.toggle('hidden', panel.id !== 'tab-' + target);
                     });
-                    if (target === 'security') drawQrFallback();
                 });
             });
 
-            el.lectureForm.addEventListener('submit', function (e) {
+            document.getElementById('lectureForm').addEventListener('submit', function (e) {
                 e.preventDefault();
-                var name = document.getElementById('lectureName').value.trim();
-                var pages = Math.max(1, parseInt(document.getElementById('lecturePages').value, 10) || 1);
-                var price = roundSYP(document.getElementById('lecturePrice').value);
-                if (!name) return;
-
-                var data = {
-                    id: el.editLectureId.value || ('lec_' + Date.now()),
-                    name: name,
-                    lectureNumber: (document.getElementById('lectureNumber').value || '1').trim() || '1',
-                    year: document.getElementById('lectureYear').value,
-                    semester: document.getElementById('lectureSemester').value,
-                    type: document.getElementById('lectureType').value,
-                    pages: pages,
-                    price: price,
-                    popular: document.getElementById('lecturePopular').checked,
-                    updated: document.getElementById('lectureUpdated').checked
-                };
-
-                var idx = lectures.findIndex(function (l) { return l.id === data.id; });
-                if (idx >= 0) {
-                    lectures[idx] = data;
-                    showToast('تم تحديث المحاضرة');
-                } else {
-                    lectures.unshift(data);
-                    showToast('تمت إضافة المحاضرة');
-                }
-                persistLectures();
-                resetLectureForm();
-                renderAdminTable();
-                renderLectures();
-                updateCartUI();
+                var editId = document.getElementById('editLectureId').value;
+                var payload = sanitizeLecture({
+                    id: editId || ('lec_' + Date.now()),
+                    name: document.getElementById('lecName').value,
+                    subject: document.getElementById('lecSubject').value,
+                    year: document.getElementById('lecYear').value,
+                    semester: document.getElementById('lecSemester').value,
+                    type: document.getElementById('lecType').value,
+                    pages: document.getElementById('lecPages').value,
+                    price: document.getElementById('lecPrice').value
+                });
+                if (editId) lectures = lectures.map(function (l) { return l.id === editId ? payload : l; });
+                else lectures.unshift(payload);
+                persistLectures(); renderAdminTable(); renderLectures();
+                document.getElementById('lectureForm').reset();
+                document.getElementById('editLectureId').value = '';
+                document.getElementById('cancelEditBtn').classList.add('hidden');
+                showToast('تم حفظ المحاضرة');
             });
 
-            document.getElementById('cancelEditBtn').addEventListener('click', resetLectureForm);
+            document.getElementById('cancelEditBtn').addEventListener('click', function () {
+                document.getElementById('lectureForm').reset();
+                document.getElementById('editLectureId').value = '';
+                this.classList.add('hidden');
+            });
 
             el.adminTableBody.addEventListener('click', function (e) {
                 var editBtn = e.target.closest('.edit-lec-btn');
                 if (editBtn) {
                     var lec = lectures.find(function (l) { return l.id === editBtn.getAttribute('data-edit-id'); });
                     if (!lec) return;
-                    el.editLectureId.value = lec.id;
-                    document.getElementById('lectureName').value = lec.name;
-                    document.getElementById('lectureNumber').value = lec.lectureNumber || '1';
-                    document.getElementById('lectureYear').value = lec.year;
-                    document.getElementById('lectureSemester').value = lec.semester;
-                    document.getElementById('lectureType').value = lec.type;
-                    document.getElementById('lecturePages').value = lec.pages;
-                    document.getElementById('lecturePrice').value = lec.price;
-                    document.getElementById('lecturePopular').checked = Boolean(lec.popular);
-                    document.getElementById('lectureUpdated').checked = Boolean(lec.updated);
+                    document.getElementById('editLectureId').value = lec.id;
+                    document.getElementById('lecName').value = lec.name;
+                    document.getElementById('lecSubject').value = lec.subject;
+                    document.getElementById('lecYear').value = lec.year;
+                    document.getElementById('lecSemester').value = lec.semester;
+                    document.getElementById('lecType').value = lec.type;
+                    document.getElementById('lecPages').value = lec.pages;
+                    document.getElementById('lecPrice').value = lec.price;
                     document.getElementById('cancelEditBtn').classList.remove('hidden');
-                    document.getElementById('saveLectureBtn').textContent = 'تحديث المحاضرة';
-                    return;
                 }
                 var delBtn = e.target.closest('.del-lec-btn');
                 if (delBtn) {
-                    var id = delBtn.getAttribute('data-del-id');
-                    lectures = lectures.filter(function (l) { return l.id !== id; });
-                    cart = cart.filter(function (c) { return c.id !== id; });
-                    persistLectures();
-                    persistCart();
-                    renderAdminTable();
-                    renderLectures();
-                    updateCartUI();
+                    lectures = lectures.filter(function (l) { return l.id !== delBtn.getAttribute('data-del-id'); });
+                    persistLectures(); renderAdminTable(); renderLectures(); updateCartUI();
                     showToast('تم حذف المحاضرة');
-                    return;
-                }
-                var shareBtn = e.target.closest('.share-btn');
-                if (shareBtn) {
-                    var lec = lectures.find(function (l) { return l.id === shareBtn.getAttribute('data-share-id'); });
-                    if (lec) {
-                        copyToClipboardSafe(lec.name + ' - محاضرة #' + (lec.lectureNumber || '1') + ' (' + lec.year + ' - ' + lec.semester + ' - ' + lec.type + ') - ' + formatPrice(lec.price));
-                    }
                 }
             });
 
-            document.getElementById('applyPaperPricingBtn').addEventListener('click', function () {
-                var paper = Math.max(0, Number(document.getElementById('paperPriceInput').value) || 0);
-                var cover = Math.max(0, Number(document.getElementById('coverPriceInput').value) || 0);
-                settings.paperPrice = paper;
-                settings.coverPrice = cover;
-                lectures = lectures.map(function (l) {
-                    return Object.assign({}, l, { price: roundSYP(l.pages * paper + cover) });
-                });
-                persistSettings();
-                persistLectures();
-                renderAdminTable();
-                renderLectures();
-                updateCartUI();
-                showToast('تم تحديث جميع الأسعار حسب الورقة');
+            document.getElementById('pricingForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                settings.bwPagePrice = roundSYP(document.getElementById('setBwPagePrice').value);
+                settings.paperPrice = settings.bwPagePrice;
+                settings.colorPagePrice = roundSYP(document.getElementById('setColorPagePrice').value);
+                settings.coverPrice = roundSYP(document.getElementById('setCoverPrice').value);
+                settings.colorAddon = roundSYP(document.getElementById('setColorAddon').value);
+                settings.spiralAddon = roundSYP(document.getElementById('setSpiralAddon').value);
+                settings.thermalAddon = roundSYP(document.getElementById('setThermalAddon').value);
+                settings.bundleMinItems = Math.max(2, parseInt(document.getElementById('setBundleMin').value, 10) || 4);
+                settings.bundleDiscountPct = Math.min(80, Math.max(0, Number(document.getElementById('setBundlePct').value) || 0));
+                persistSettings(); updateCartUI();
+                showToast('تم حفظ الأسعار والطباعة');
             });
 
-            document.getElementById('applyRatePricingBtn').addEventListener('click', function () {
-                var oldRate = Number(document.getElementById('oldRateInput').value);
-                var newRate = Number(document.getElementById('newRateInput').value);
-                if (!isFinite(oldRate) || oldRate <= 0 || !isFinite(newRate) || newRate < 0) {
-                    showToast('أدخل سعر صرف صحيح أكبر من صفر', true);
-                    return;
-                }
-                var factor = newRate / oldRate;
-                settings.oldRate = oldRate;
-                settings.newRate = newRate;
-                lectures = lectures.map(function (l) {
-                    return Object.assign({}, l, { price: roundSYP(l.price * factor) });
-                });
-                persistSettings();
-                persistLectures();
-                renderAdminTable();
-                renderLectures();
-                updateCartUI();
-                showToast('تم تحديث جميع الأسعار حسب سعر الصرف');
+            document.getElementById('shamCashForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                settings.shamCashAccount = document.getElementById('setShamCashAccount').value.trim();
+                settings.activeStaff = document.getElementById('setActiveStaff').value.trim();
+                settings.shamCashNote = document.getElementById('setShamCashNote').value.trim();
+                persistSettings(); updateCartUI();
+                showToast('تم حفظ إعدادات شام كاش والموظف');
             });
 
-            document.getElementById('saveBundleSettingsBtn').addEventListener('click', function () {
-                settings.bundleMinItems = Math.max(2, parseInt(document.getElementById('bundleMinInput').value, 10) || 4);
-                settings.bundleDiscountPct = Math.min(80, Math.max(0, Number(document.getElementById('bundleDiscountInput').value) || 0));
-                settings.colorAddon = Math.max(0, Number(document.getElementById('colorAddonInput').value) || 0);
-                settings.spiralAddon = Math.max(0, Number(document.getElementById('spiralAddonInput').value) || 0);
-                settings.thermalAddon = Math.max(0, Number(document.getElementById('thermalAddonInput').value) || 0);
-                settings.shamCashAccount = document.getElementById('shamCashAccountInput').value.trim();
-                settings.shamCashNote = document.getElementById('shamCashNoteInput').value.trim() || DEFAULT_SETTINGS.shamCashNote;
-                persistSettings();
-                syncShamCashUI();
-                updateCartUI();
-                showToast('تم حفظ إعدادات الباقات والطباعة والشام كاش');
+            document.getElementById('inventoryForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                inventory.unshift({ name: document.getElementById('invItemName').value.trim(), qty: Math.max(0, parseInt(document.getElementById('invItemQty').value, 10) || 0) });
+                persistInventory(); renderInventory(); e.target.reset();
+                showToast('تمت الإضافة للمخزون');
+            });
+            document.getElementById('inventoryList').addEventListener('click', function (e) {
+                var btn = e.target.closest('.del-inv-btn');
+                if (!btn) return;
+                inventory.splice(parseInt(btn.getAttribute('data-inv-idx'), 10), 1);
+                persistInventory(); renderInventory();
+            });
+
+            document.getElementById('shamCashForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                settings.shamCashAccount = document.getElementById('setShamCashAccount').value.trim();
+                settings.shamCashNote = document.getElementById('setShamCashNote').value.trim();
+                persistSettings(); updateCartUI();
+                showToast('تم حفظ إعدادات شام كاش');
+            });
+
+            document.getElementById('debtForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                debts.unshift({ student: document.getElementById('debtStudent').value.trim(), amount: roundSYP(document.getElementById('debtAmount').value) });
+                persistDebts(); renderDebts(); e.target.reset();
+                showToast('تمت إضافة الدين');
+            });
+            el.debtsList.addEventListener('click', function (e) {
+                var btn = e.target.closest('.del-debt-btn');
+                if (!btn) return;
+                debts.splice(parseInt(btn.getAttribute('data-debt-idx'), 10), 1);
+                persistDebts(); renderDebts();
+            });
+
+            document.getElementById('passwordForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var pass = document.getElementById('newAdminPass').value.trim();
+                if (pass.length < 4) { showToast('كلمة المرور يجب أن تكون 4 أحرف على الأقل', true); return; }
+                localStorage.setItem(KEYS.password, pass);
+                e.target.reset();
+                showToast('تم تحديث كلمة المرور');
+            });
+
+            document.getElementById('logoFileInput').addEventListener('change', function (e) {
+                var file = e.target.files && e.target.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function () { localStorage.setItem(KEYS.customLogo, String(reader.result || '')); initBrandLogo(); showToast('تم تحديث الشعار'); };
+                reader.readAsDataURL(file);
             });
 
             document.getElementById('exportJsonBtn').addEventListener('click', function () {
                 el.jsonArea.value = JSON.stringify({ lectures: lectures, settings: settings }, null, 2);
                 showToast('تم تصدير البيانات بصيغة JSON');
             });
-
             document.getElementById('importJsonBtn').addEventListener('click', function () {
-                var parsed = safeParseJSON(el.jsonArea.value.trim(), null);
-                if (!parsed || !Array.isArray(parsed.lectures)) {
-                    showToast('بنية JSON غير صالحة أو تفتقد إلى lectures', true);
-                    return;
-                }
-                lectures = parsed.lectures.map(sanitizeLecture);
-                if (parsed.settings && typeof parsed.settings === 'object') {
-                    settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings);
-                }
-                persistLectures();
-                persistSettings();
-                syncAdminInputs();
-                renderAdminTable();
-                renderLectures();
-                updateCartUI();
-                showToast('تم استيراد البيانات بنجاح');
+                try {
+                    var parsed = JSON.parse(el.jsonArea.value.trim());
+                    var normalized = normalizeImportedPayload(parsed);
+                    if (!normalized) { showToast('بنية JSON غير صالحة', true); return; }
+                    lectures = normalized.lectures;
+                    if (normalized.settings) settings = Object.assign({}, DEFAULT_SETTINGS, normalized.settings);
+                    persistLectures(); persistSettings(); renderAdminTable(); renderLectures(); updateCartUI();
+                    showToast('تم الاستيراد بنجاح');
+                } catch (err) { showToast('بنية JSON غير صالحة', true); }
             });
 
-            document.getElementById('resetDefaultsBtn').addEventListener('click', function () {
-                lectures = DEFAULT_LECTURES.slice();
-                settings = Object.assign({}, DEFAULT_SETTINGS);
-                cart = [];
-                persistLectures();
-                persistSettings();
-                persistCart();
-                syncAdminInputs();
-                renderAdminTable();
-                renderLectures();
-                updateCartUI();
-                showToast('تمت استعادة البيانات الافتراضية');
-            });
-
-            document.getElementById('changePasswordForm').addEventListener('submit', function (e) {
-                e.preventDefault();
-                var cur = document.getElementById('currentPassInput').value;
-                var next = document.getElementById('newPassInput').value.trim();
-                var conf = document.getElementById('confirmPassInput').value.trim();
-                if (cur !== getAdminPassword()) {
-                    showToast('كلمة المرور الحالية غير صحيحة', true);
-                    return;
-                }
-                if (next.length < 4 || next !== conf) {
-                    showToast('تأكد من تطابق كلمة المرور الجديدة (4 أحرف/أرقام على الأقل)', true);
-                    return;
-                }
-                safeSetStorage(KEYS.password, next);
-                e.target.reset();
-                showToast('تم تحديث كلمة المرور بنجاح');
-            });
-
-            var resetDefaultPassBtn = document.getElementById('resetDefaultPassBtn');
-            if (resetDefaultPassBtn) {
-                resetDefaultPassBtn.addEventListener('click', function () {
-                    safeRemoveStorage(KEYS.password);
-                    showToast('تمت استعادة كلمة المرور الافتراضية (1234)');
-                });
-            }
-
-            // أداة تعديل صورة اللوغو ووضع الصورة الأصلية (داخل إعدادات الأمان)
-            var openLogoBtn = document.getElementById('openLogoEditorBtn');
-            var closeLogoBtn = document.getElementById('closeLogoEditorBtn');
-            var logoPanel = document.getElementById('logoEditorPanel');
-            var logoFileInput = document.getElementById('logoFileInput');
-            var logoUrlInput = document.getElementById('logoUrlInput');
-            var saveLogoUrlBtn = document.getElementById('saveLogoUrlBtn');
-            var resetDefaultLogoBtn = document.getElementById('resetDefaultLogoBtn');
-            var useOriginalLogoQuickBtn = document.getElementById('useOriginalLogoQuickBtn');
-
-            if (openLogoBtn && logoPanel) {
-                openLogoBtn.addEventListener('click', function () {
-                    logoPanel.classList.toggle('hidden');
-                    syncLogoEditorUI();
-                });
-            }
-            if (closeLogoBtn && logoPanel) {
-                closeLogoBtn.addEventListener('click', function () {
-                    logoPanel.classList.add('hidden');
-                });
-            }
-            if (logoFileInput) {
-                logoFileInput.addEventListener('change', function () {
-                    var file = logoFileInput.files && logoFileInput.files[0];
-                    if (!file) return;
-                    if (!/^image\/(png|jpeg|webp)$/i.test(file.type)) {
-                        showToast('يرجى اختيار صورة بصيغة PNG أو JPG أو WEBP', true);
-                        return;
-                    }
-                    if (file.size > 1.5 * 1024 * 1024) {
-                        showToast('حجم الصورة كبير، يُفضل أقل من 1.5MB', true);
-                        return;
-                    }
-                    var reader = new FileReader();
-                    reader.onload = function () {
-                        var dataUrl = String(reader.result || '');
-                        if (!dataUrl) return;
-                        safeSetStorage(KEYS.customLogo, dataUrl);
-                        initBrandLogo();
-                        showToast('تم تحديث صورة اللوغو من الجهاز');
-                    };
-                    reader.onerror = function () {
-                        showToast('تعذر قراءة ملف الصورة', true);
-                    };
-                    reader.readAsDataURL(file);
-                });
-            }
-            if (saveLogoUrlBtn && logoUrlInput) {
-                saveLogoUrlBtn.addEventListener('click', function () {
-                    var url = logoUrlInput.value.trim();
-                    if (!/^https?:\/\//i.test(url)) {
-                        showToast('أدخل رابط صورة صحيح يبدأ بـ http:// أو https://', true);
-                        return;
-                    }
-                    safeSetStorage(KEYS.customLogo, url);
-                    initBrandLogo();
-                    showToast('تم حفظ رابط اللوغو وتحديثه');
-                });
-            }
-            if (resetDefaultLogoBtn) {
-                resetDefaultLogoBtn.addEventListener('click', function () {
-                    resetToOriginalLogo('تمت استعادة اللوغو الافتراضي');
-                });
-            }
-            if (useOriginalLogoQuickBtn) {
-                useOriginalLogoQuickBtn.addEventListener('click', function () {
-                    resetToOriginalLogo('تم وضع الصورة الأصلية للوغو');
-                });
-            }
-
-            document.getElementById('regenQrBtn').addEventListener('click', function () {
-                drawQrFallback();
-                showToast('تم تحديث بطاقة QR Code');
+            document.getElementById('sendWhatsappBtn').addEventListener('click', function () {
+                var b = computeBreakdown();
+                if (b.validCart.length === 0) { showToast('أضف محاضرات إلى السلة أولاً', true); return; }
+                var studentName = el.studentNameInput.value.trim();
+                if (!studentName) { showToast('يرجى إدخال اسم الطالب الكامل', true); return; }
+                var lines = ['مرحباً مكتبة السياحة، طلب جديد:', 'الاسم: ' + studentName];
+                b.validCart.forEach(function (e, i) { lines.push((i + 1) + '. ' + e.lecture.name + ' ×' + e.qty); });
+                var pmVal = document.getElementById('paymentMethodSelect') ? document.getElementById('paymentMethodSelect').value : 'نقداً عند الاستلام';
+                lines.push('الطباعة: ' + (el.printColorSelect.value === 'color' ? 'ملون' : 'أبيض وأسود') + ' | التجليد: ' + el.bindingTypeSelect.value);
+                lines.push('طريقة الدفع: ' + pmVal);
+                lines.push('المجموع النهائي: ' + formatPrice(b.finalTotal));
+                window.open('https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener,noreferrer');
             });
         }
 
-        function init() {
-            loadState();
-            initBrandLogo();
-            syncShamCashUI();
-            renderLectures();
-            updateCartUI();
-            bindEvents();
-            loadRemoteDataJson();
-        }
-
-        // تحميل البيانات تلقائياً من ملف data.json المرفوع على GitHub ليظهر التحديث عند الجميع
         function loadRemoteDataJson() {
             if (typeof fetch !== 'function') return;
             fetch('./data.json?v=' + Date.now(), { cache: 'no-store' })
-                .then(function (res) {
-                    if (!res.ok) return null;
-                    return res.json();
+                .then(function (res) { return res.ok ? res.json() : null; })
+                .then(function (parsed) {
+                    var normalized = normalizeImportedPayload(parsed);
+                    if (!normalized) return;
+                    if (Array.isArray(normalized.lectures) && normalized.lectures.length > 0) { lectures = normalized.lectures; persistLectures(); }
+                    if (normalized.settings) { settings = Object.assign({}, DEFAULT_SETTINGS, normalized.settings); persistSettings(); }
+                    renderLectures(); updateCartUI();
                 })
-                .then(function (data) {
-                    if (!data || typeof data !== 'object') return;
-                    var updated = false;
-                    if (Array.isArray(data.lectures) && data.lectures.length > 0) {
-                        lectures = data.lectures.map(sanitizeLecture);
-                        persistLectures();
-                        updated = true;
-                    }
-                    if (data.settings && typeof data.settings === 'object') {
-                        settings = Object.assign({}, DEFAULT_SETTINGS, data.settings);
-                        persistSettings();
-                        updated = true;
-                    }
-                    if (updated) {
-                        syncShamCashUI();
-                        renderLectures();
-                        updateCartUI();
-                    }
-                })
-                .catch(function () { /* يعمل بالبيانات المحلية أو الافتراضية عند عدم وجود data.json */ });
+                .catch(function () {});
         }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', init);
-        } else {
-            init();
-        }
+        function init() { loadState(); initBrandLogo(); renderLectures(); updateCartUI(); bindEvents(); loadRemoteDataJson(); }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     })();
     </script>
 </body>
