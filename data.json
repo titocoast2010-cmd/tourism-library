@@ -1,7 +1,7 @@
 {
   "version": "tourism_library_v3",
   "currency": "SYP_NEW",
-  "exportedAt": "2026-12-28T13:13:43.298Z",
+  "exportedAt": "2026-12-28T13:16:19.682Z",
   "lectures": [
     {
       "id": "lec_1798461692446",
@@ -1386,11 +1386,11 @@
   ],
   "settings": {
     "bwPagePrice": 3,
-    "colorPagePrice": 10,
-    "spiralPrice": 50,
-    "thermalPrice": 75,
-    "bundleDiscountPct": 10,
-    "bundleMinCount": 4,
+    "colorPagePrice": 0,
+    "spiralPrice": 75,
+    "thermalPrice": 0,
+    "bundleDiscountPct": 5,
+    "bundleMinCount": 20,
     "activeStaff": "محمد",
     "whatsappNumber": "963994754036",
     "shamCashNumber": "15def08b95e06985e036b51238fa8301",
