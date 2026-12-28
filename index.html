@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مكتبة السياحة - متجر المحاضرات</title>
     <!-- أيقونة تبويب المتصفح (تُحدّث ديناميكياً باللوغو مع بديل SVG آمن) -->
-    <link id="dynamicFavicon" rel="icon" type="image/png" href="./لوغو%20المكتبة_4.png">
+    <link id="dynamicFavicon" rel="icon" type="image/png" href="./logo.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- خط Cairo -->
@@ -752,7 +752,7 @@
         // الثوابت الأساسية
         const WHATSAPP_PHONE = '963994754036';
         const DEFAULT_ADMIN_PASS = '1234';
-        const DEFAULT_LOGO_DATA_URL = encodeURI('./لوغو المكتبة_4.png');
+        const DEFAULT_LOGO_DATA_URL = './logo.png';
         const SVG_FAVICON_FALLBACK = DEFAULT_LOGO_DATA_URL;
         // مفاتيح التخزين المحلي
         const KEYS = {
@@ -1964,6 +1964,37 @@
             renderLectures();
             updateCartUI();
             bindEvents();
+            loadRemoteDataJson();
+        }
+
+        // تحميل البيانات تلقائياً من ملف data.json المرفوع على GitHub ليظهر التحديث عند الجميع
+        function loadRemoteDataJson() {
+            if (typeof fetch !== 'function') return;
+            fetch('./data.json?v=' + Date.now(), { cache: 'no-store' })
+                .then(function (res) {
+                    if (!res.ok) return null;
+                    return res.json();
+                })
+                .then(function (data) {
+                    if (!data || typeof data !== 'object') return;
+                    var updated = false;
+                    if (Array.isArray(data.lectures) && data.lectures.length > 0) {
+                        lectures = data.lectures.map(sanitizeLecture);
+                        persistLectures();
+                        updated = true;
+                    }
+                    if (data.settings && typeof data.settings === 'object') {
+                        settings = Object.assign({}, DEFAULT_SETTINGS, data.settings);
+                        persistSettings();
+                        updated = true;
+                    }
+                    if (updated) {
+                        syncShamCashUI();
+                        renderLectures();
+                        updateCartUI();
+                    }
+                })
+                .catch(function () { /* يعمل بالبيانات المحلية أو الافتراضية عند عدم وجود data.json */ });
         }
 
         if (document.readyState === 'loading') {
