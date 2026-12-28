@@ -129,6 +129,12 @@
                     <span id="yearSubjectsTitle" class="text-xs font-extrabold text-royal-800">مواد السنة:</span>
                     <span class="text-[11px] font-semibold text-slate-400">اضغط على أي مادة لعرض محاضراتها بشكل مستقل</span>
                 </div>
+                <div id="trackFiltersBar" class="hidden flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-extrabold text-slate-500 ml-1">الفرع:</span>
+                    <button type="button" data-track="الكل" class="track-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-emerald-700 text-white transition">الكل</button>
+                    <button type="button" data-track="سياحة" class="track-btn px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">سياحية</button>
+                    <button type="button" data-track="فندقة" class="track-btn px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">فندقية</button>
+                </div>
                 <div id="yearSubjectsList" class="flex flex-wrap gap-2"></div>
             </div>
 
@@ -467,7 +473,7 @@
         let debts = [];
         let inventory = [];
         let settings = Object.assign({}, DEFAULT_SETTINGS);
-        let filters = { year: 'الكل', subject: 'الكل', semester: 'الكل', type: 'الكل', popularOnly: false, search: '', sortBy: 'name_asc' };
+        let filters = { year: 'الكل', track: 'الكل', subject: 'الكل', semester: 'الكل', type: 'الكل', popularOnly: false, search: '', sortBy: 'name_asc' };
         let toastTimer = null;
 
         const el = {
@@ -527,16 +533,15 @@
             return (parts[0] || lec.name || 'مادة عامة').trim();
         }
 
-        function initBrandLogo() {
-            var src = (localStorage.getItem(KEYS.customLogo) || '').trim() || DEFAULT_LOGO_DATA_URL;
-            document.querySelectorAll('img[data-brand-logo]').forEach(function (img) {
-                var fallback = img.parentElement ? img.parentElement.querySelector('[data-brand-fallback]') : null;
-                img.onload = function () { img.classList.remove('hidden'); if (fallback) fallback.classList.add('hidden'); };
-                img.onerror = function () { img.classList.add('hidden'); if (fallback) fallback.classList.remove('hidden'); };
-                img.src = src;
-            });
-            var fav = document.getElementById('dynamicFavicon');
-            if (fav) fav.href = src;
+        function detectLectureTrack(lec) {
+            var text = (String(lec.subject || '') + ' ' + String(lec.name || '')).toLowerCase();
+            if (text.indexOf('فندقة') > -1 || text.indexOf('فندقي') > -1 || text.indexOf('مطاعم') > -1 || text.indexOf('مشتريات') > -1 || text.indexOf('سلامة صحية') > -1) {
+                return 'فندقة';
+            }
+            if (text.indexOf('سياحة') > -1 || text.indexOf('سياحي') > -1 || text.indexOf('أثرية') > -1 || text.indexOf('تحديات') > -1 || text.indexOf('أزمات') > -1 || text.indexOf('معارض سياحية') > -1) {
+                return 'سياحة';
+            }
+            return 'مشترك';
         }
 
         function sanitizeLecture(raw) {
@@ -622,10 +627,37 @@
         function persistSettings() { try { localStorage.setItem(KEYS.settings, JSON.stringify(settings)); } catch (e) {} }
         function persistDebts() { try { localStorage.setItem(KEYS.debts, JSON.stringify(debts)); } catch (e) {} }
         function persistInventory() { try { localStorage.setItem('tourism_lib_inv_clean_v1', JSON.stringify(inventory)); } catch (e) {} }
+
+        function initBrandLogo() {
+            var customLogo = '';
+            try { customLogo = localStorage.getItem(KEYS.customLogo) || ''; } catch (e) {}
+            var src = customLogo || DEFAULT_LOGO_DATA_URL;
+            var favicon = document.getElementById('dynamicFavicon');
+            if (favicon && src) favicon.href = src;
+
+            document.querySelectorAll('img[data-brand-logo]').forEach(function (img) {
+                var parent = img.parentElement;
+                var fallback = parent ? parent.querySelector('[data-brand-fallback]') : null;
+                img.onload = function () {
+                    img.classList.remove('hidden');
+                    if (fallback) fallback.classList.add('hidden');
+                };
+                img.onerror = function () {
+                    img.classList.add('hidden');
+                    if (fallback) fallback.classList.remove('hidden');
+                };
+                img.src = src;
+            });
+        }
+
         function updateActiveFilterButtons() {
             document.querySelectorAll('.year-btn').forEach(function (btn) {
                 var active = btn.getAttribute('data-year') === filters.year;
                 btn.className = 'year-btn px-3.5 py-2 sm:py-1.5 rounded-xl text-xs transition whitespace-nowrap ' + (active ? 'font-extrabold bg-navy-900 text-white' : 'font-bold bg-slate-100 text-slate-700 hover:bg-slate-200');
+            });
+            document.querySelectorAll('.track-btn').forEach(function (btn) {
+                var active = btn.getAttribute('data-track') === filters.track;
+                btn.className = 'track-btn px-3 py-1 rounded-xl text-xs transition whitespace-nowrap ' + (active ? 'font-extrabold bg-emerald-700 text-white' : 'font-bold bg-slate-100 text-slate-700 hover:bg-slate-200');
             });
             document.querySelectorAll('.sem-btn').forEach(function (btn) {
                 var active = btn.getAttribute('data-semester') === filters.semester;
@@ -639,8 +671,17 @@
 
         function renderYearSubjectsBar() {
             if (filters.year === 'الكل') { el.yearSubjectsBar.classList.add('hidden'); el.yearSubjectsBar.classList.remove('flex'); return; }
+            var trackBar = document.getElementById('trackFiltersBar');
+            var showTracks = (filters.year === 'السنة الثالثة' || filters.year === 'السنة الرابعة');
+            if (trackBar) trackBar.classList.toggle('hidden', !showTracks);
+            if (trackBar) trackBar.classList.toggle('flex', showTracks);
+
             var yearLectures = lectures.filter(function (l) {
                 if (l.year !== filters.year) return false;
+                if (showTracks && filters.track !== 'الكل') {
+                    var tr = detectLectureTrack(l);
+                    if (tr !== filters.track && tr !== 'مشترك') return false;
+                }
                 if (filters.semester !== 'الكل' && l.semester !== filters.semester) return false;
                 if (filters.type !== 'الكل' && l.type !== filters.type) return false;
                 return true;
@@ -649,7 +690,7 @@
             yearLectures.forEach(function (l) { var subj = extractSubjectName(l); counts[subj] = (counts[subj] || 0) + 1; });
             var subjects = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b, 'ar'); });
 
-            el.yearSubjectsTitle.textContent = 'مواد ' + filters.year + ' (' + subjects.length + '):';
+            el.yearSubjectsTitle.textContent = 'مواد ' + filters.year + (showTracks && filters.track !== 'الكل' ? (' — فرع ' + filters.track) : '') + ' (' + subjects.length + '):';
             var html = '<button type="button" data-subject="الكل" class="subj-chip px-3 py-1.5 rounded-xl text-xs font-extrabold transition ' + (filters.subject === 'الكل' ? 'bg-royal-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200') + '">كل المواد (' + yearLectures.length + ')</button>';
             subjects.forEach(function (subj) {
                 var active = filters.subject === subj;
@@ -677,6 +718,10 @@
             var q = filters.search.trim().toLowerCase();
             var list = lectures.filter(function (lec) {
                 if (filters.year !== 'الكل' && lec.year !== filters.year) return false;
+                if ((filters.year === 'السنة الثالثة' || filters.year === 'السنة الرابعة') && filters.track !== 'الكل') {
+                    var tr = detectLectureTrack(lec);
+                    if (tr !== filters.track && tr !== 'مشترك') return false;
+                }
                 if (filters.subject !== 'الكل' && extractSubjectName(lec) !== filters.subject) return false;
                 if (filters.semester !== 'الكل' && lec.semester !== filters.semester) return false;
                 if (filters.type !== 'الكل' && lec.type !== filters.type) return false;
@@ -691,6 +736,38 @@
             el.emptyState.classList.add('hidden');
 
             if (filters.year !== 'الكل') {
+                var showTrackGroups = (filters.year === 'السنة الثالثة' || filters.year === 'السنة الرابعة') && filters.track === 'الكل' && filters.subject === 'الكل';
+                if (showTrackGroups) {
+                    ['سياحة', 'فندقة', 'مشترك'].forEach(function (trackKey) {
+                        var trackItems = list.filter(function (l) { return detectLectureTrack(l) === trackKey; });
+                        if (trackItems.length === 0) return;
+                        var trackTitle = trackKey === 'سياحة' ? 'قسم السياحة (مواد سياحية)' : (trackKey === 'فندقة' ? 'قسم الفندقة (مواد فندقية)' : 'مواد مشتركة');
+                        var trackWrap = document.createElement('div');
+                        trackWrap.className = 'space-y-4 animate-fade-in';
+                        trackWrap.innerHTML = '<div class="flex items-center gap-2.5 px-1"><span class="w-3 h-7 rounded-full ' + (trackKey === 'سياحة' ? 'bg-emerald-600' : (trackKey === 'فندقة' ? 'bg-amber-600' : 'bg-slate-600')) + '"></span><h2 class="text-lg sm:text-xl font-extrabold text-navy-900">' + trackTitle + '</h2><span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-700">' + trackItems.length + ' محاضرة</span></div>';
+
+                        var bySubject = {};
+                        trackItems.forEach(function (lec) { var subj = extractSubjectName(lec); if (!bySubject[subj]) bySubject[subj] = []; bySubject[subj].push(lec); });
+                        Object.keys(bySubject).sort(function (a, b) { return a.localeCompare(b, 'ar'); }).forEach(function (subj) {
+                            var items = sortList(bySubject[subj]);
+                            var section = document.createElement('div');
+                            section.className = 'bg-white/90 rounded-3xl border border-slate-200/90 shadow-sm p-4 sm:p-5 space-y-3.5';
+                            section.innerHTML =
+                                '<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">' +
+                                    '<div class="flex items-center gap-2.5"><span class="w-2.5 h-6 rounded-full bg-royal-700"></span><h3 class="text-base sm:text-lg font-extrabold text-navy-900">' + escapeHtml(subj) + '</h3><span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-blue-50 text-royal-800 border border-blue-200">' + items.length + ' محاضرة</span></div>' +
+                                    '<button type="button" data-focus-subject="' + escapeHtml(subj) + '" class="focus-subj-btn text-xs font-extrabold text-royal-700 hover:underline">عرض هذه المادة فقط</button>' +
+                                '</div>';
+                            var subGrid = document.createElement('div');
+                            subGrid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+                            items.forEach(function (lec) { subGrid.appendChild(buildLectureCard(lec)); });
+                            section.appendChild(subGrid);
+                            trackWrap.appendChild(section);
+                        });
+                        el.lecturesGrid.appendChild(trackWrap);
+                    });
+                    return;
+                }
+
                 var bySubject = {};
                 list.forEach(function (lec) { var subj = extractSubjectName(lec); if (!bySubject[subj]) bySubject[subj] = []; bySubject[subj].push(lec); });
                 Object.keys(bySubject).sort(function (a, b) { return a.localeCompare(b, 'ar'); }).forEach(function (subj) {
@@ -875,8 +952,8 @@
         function bindEvents() {
             el.searchInput.addEventListener('input', function () { filters.search = el.searchInput.value; el.clearSearchBtn.classList.toggle('hidden', !filters.search.trim()); renderLectures(); });
             el.clearSearchBtn.addEventListener('click', function () { el.searchInput.value = ''; filters.search = ''; el.clearSearchBtn.classList.add('hidden'); renderLectures(); });
-
-            document.querySelectorAll('.year-btn').forEach(function (btn) { btn.addEventListener('click', function () { filters.year = btn.getAttribute('data-year'); filters.subject = 'الكل'; renderLectures(); }); });
+            document.querySelectorAll('.year-btn').forEach(function (btn) { btn.addEventListener('click', function () { filters.year = btn.getAttribute('data-year'); filters.track = 'الكل'; filters.subject = 'الكل'; renderLectures(); }); });
+            document.querySelectorAll('.track-btn').forEach(function (btn) { btn.addEventListener('click', function () { filters.track = btn.getAttribute('data-track') || 'الكل'; filters.subject = 'الكل'; renderLectures(); }); });
             el.yearSubjectsList.addEventListener('click', function (e) { var chip = e.target.closest('.subj-chip'); if (chip) { filters.subject = chip.getAttribute('data-subject') || 'الكل'; renderLectures(); } });
             document.querySelectorAll('.sem-btn').forEach(function (btn) { btn.addEventListener('click', function () { filters.semester = btn.getAttribute('data-semester'); renderLectures(); }); });
             document.querySelectorAll('.type-btn').forEach(function (btn) { btn.addEventListener('click', function () { filters.type = btn.getAttribute('data-type'); renderLectures(); }); });
@@ -1023,14 +1100,6 @@
                 if (!btn) return;
                 inventory.splice(parseInt(btn.getAttribute('data-inv-idx'), 10), 1);
                 persistInventory(); renderInventory();
-            });
-
-            document.getElementById('shamCashForm').addEventListener('submit', function (e) {
-                e.preventDefault();
-                settings.shamCashAccount = document.getElementById('setShamCashAccount').value.trim();
-                settings.shamCashNote = document.getElementById('setShamCashNote').value.trim();
-                persistSettings(); updateCartUI();
-                showToast('تم حفظ إعدادات شام كاش');
             });
 
             document.getElementById('debtForm').addEventListener('submit', function (e) {
