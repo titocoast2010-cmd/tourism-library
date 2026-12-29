@@ -94,6 +94,18 @@ document.addEventListener('DOMContentLoaded',function(){
   new MutationObserver(sync).observe(source,{attributes:true,attributeFilter:['src']});
 });
 </script>
+
+<style id="year-gateway-refresh">
+.year-gateway{margin:4px 0 22px;padding:clamp(16px,3vw,26px);border:1px solid #e6eaf0;border-radius:26px;background:radial-gradient(circle at 8% 5%,#fff5dc 0,transparent 28%),linear-gradient(145deg,#fff 0%,#f5f8fc 100%);box-shadow:0 12px 34px rgba(15,41,66,.07)}
+.gateway-heading{text-align:center;margin:0 auto 20px}.gateway-kicker{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#fff2d6;color:#92651b;font-size:11px;font-weight:900;letter-spacing:.3px}.gateway-heading h2{margin:10px 0 4px;color:#172b4d;font-size:clamp(19px,3vw,27px);font-weight:1000}.gateway-heading p{margin:0;color:#718096;font-size:12px;font-weight:700}
+.year-cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.year-card{position:relative;display:flex;flex-direction:column;align-items:stretch;min-height:202px;padding:17px!important;overflow:hidden;text-align:right;border:1px solid transparent!important;border-radius:20px!important;color:white!important;box-shadow:0 8px 18px rgba(20,35,55,.12);transition:transform .24s ease,box-shadow .24s ease,filter .24s ease!important}.year-card:before{content:'';position:absolute;width:145px;height:145px;left:-42px;bottom:-62px;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:0 0 0 13px rgba(255,255,255,.055),0 0 0 28px rgba(255,255,255,.035);pointer-events:none}.year-card:hover{transform:translateY(-5px) scale(1.012);box-shadow:0 15px 28px rgba(20,35,55,.2);filter:saturate(1.08)}.year-card:active{transform:translateY(-1px) scale(.985)}.year-card-one{background:linear-gradient(135deg,#174b70,#267d91)!important}.year-card-two{background:linear-gradient(135deg,#59428c,#9872b8)!important}.year-card-three{background:linear-gradient(135deg,#9a5b24,#d39a45)!important}.year-card-four{background:linear-gradient(135deg,#244b43,#478879)!important}.year-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.year-card-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:15px;background:#ffffff20;border:1px solid #ffffff35;font-size:24px}.year-card-stamp{padding:5px 8px;border:1px dashed #ffffff80;border-radius:7px;font:800 8px Arial,sans-serif;letter-spacing:1.2px;color:#fff;opacity:.9}.year-card-title{margin-top:15px;font-size:18px;font-weight:1000;line-height:1.4}.year-card-subtitle{margin-top:3px;font-size:10px;font-weight:700;color:#ffffffd9}.year-card-action{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;font-size:11px;font-weight:900}.year-card-action i{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#ffffff25;border:1px solid #ffffff45;transition:transform .2s}.year-card:hover .year-card-action i{transform:translateX(-4px)}.year-card.is-active{outline:3px solid #e5bd69;outline-offset:3px;box-shadow:0 0 0 6px #e5bd6928,0 12px 24px #172b4d26}.gateway-footnote{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:16px;color:#8993a2;font-size:10px;font-weight:800}.gateway-footnote i{color:#bd9146}.year-btn:before,.year-btn:after{content:none!important}
+#branchBar:not(.hidden){margin:12px 0}.branch-btn{box-shadow:0 2px 6px rgba(15,41,66,.06)}.branch-btn:hover{transform:translateY(-1px)}
+#lecturesContainer>section{animation:lecture-arrive .32s ease both}@keyframes lecture-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+button:not(.year-card){transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}button:not(.year-card):active{transform:scale(.97)}
+@media(max-width:850px){.year-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.year-card{min-height:184px}}
+@media(max-width:420px){.year-gateway{padding:13px;border-radius:20px}.year-cards-grid{gap:9px}.year-card{min-height:172px;padding:13px!important;border-radius:16px!important}.year-card-title{font-size:15px}.year-card-subtitle{font-size:9px}.year-card-icon{width:39px;height:39px;font-size:21px}.year-card-stamp{font-size:7px;padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){.year-card,#lecturesContainer>section{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
     <div id="libraryWatermark" aria-hidden="true"><img id="libraryWatermarkLogo" alt=""></div>
@@ -140,14 +152,37 @@ document.addEventListener('DOMContentLoaded',function(){
             </div>
         </div>
 
-        <!-- اختيار السنة الدراسية -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-            <button type="button" data-year="all" class="year-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-royal-700 text-white whitespace-nowrap shrink-0 shadow-sm transition">الكل</button>
-            <button type="button" data-year="year1" class="year-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0 transition">السنة الأولى</button>
-            <button type="button" data-year="year2" class="year-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0 transition">السنة الثانية</button>
-            <button type="button" data-year="year3" class="year-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0 transition">السنة الثالثة</button>
-            <button type="button" data-year="year4" class="year-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 whitespace-nowrap shrink-0 transition">السنة الرابعة</button>
-        </div>
+        <!-- بوابة السنوات الدراسية: كل سنة بتصميم مستقل -->
+        <section id="yearGateway" class="year-gateway" aria-label="اختر السنة الدراسية">
+            <div class="gateway-heading">
+                <span class="gateway-kicker"><i class="fa-solid fa-passport"></i> بوابة الرحلات الأكاديمية</span>
+                <h2>إلى أين ستكون وجهتك هذا العام؟</h2>
+                <p>اختر سنتك الدراسية، وافتح حقيبة محاضراتك.</p>
+            </div>
+            <div class="year-cards-grid">
+                <button type="button" data-year="year1" class="year-btn year-card year-card-one" aria-label="حجز السفر إلى السنة الأولى">
+                    <span class="year-card-top"><span class="year-card-icon">🧭</span><span class="year-card-stamp">01 / TRIP</span></span>
+                    <span class="year-card-title">السنة الأولى</span><span class="year-card-subtitle">بداية الرحلة الجامعية</span>
+                    <span class="year-card-action">حجز السفر <i class="fa-solid fa-arrow-left"></i></span>
+                </button>
+                <button type="button" data-year="year2" class="year-btn year-card year-card-two" aria-label="حجز السفر إلى السنة الثانية">
+                    <span class="year-card-top"><span class="year-card-icon">🗺️</span><span class="year-card-stamp">02 / TRIP</span></span>
+                    <span class="year-card-title">السنة الثانية</span><span class="year-card-subtitle">واصل استكشاف المعرفة</span>
+                    <span class="year-card-action">حجز السفر <i class="fa-solid fa-arrow-left"></i></span>
+                </button>
+                <button type="button" data-year="year3" class="year-btn year-card year-card-three" aria-label="حجز السفر إلى السنة الثالثة">
+                    <span class="year-card-top"><span class="year-card-icon">✈️</span><span class="year-card-stamp">03 / TRIP</span></span>
+                    <span class="year-card-title">السنة الثالثة</span><span class="year-card-subtitle">اختر مسارك السياحي أو الفندقي</span>
+                    <span class="year-card-action">حجز السفر <i class="fa-solid fa-arrow-left"></i></span>
+                </button>
+                <button type="button" data-year="year4" class="year-btn year-card year-card-four" aria-label="حجز السفر إلى السنة الرابعة">
+                    <span class="year-card-top"><span class="year-card-icon">🏨</span><span class="year-card-stamp">04 / TRIP</span></span>
+                    <span class="year-card-title">السنة الرابعة</span><span class="year-card-subtitle">محطتك الأخيرة نحو التخرج</span>
+                    <span class="year-card-action">حجز السفر <i class="fa-solid fa-arrow-left"></i></span>
+                </button>
+            </div>
+            <div class="gateway-footnote"><i class="fa-solid fa-ticket"></i> اضغط على بطاقة السنة لعرض محاضراتها</div>
+        </section>
 
         <!-- اختيار الفرع (يظهر تلقائياً للسنة الثالثة والرابعة) -->
         <div id="branchBar" class="hidden bg-blue-50 border border-blue-200 rounded-2xl p-2.5 flex flex-wrap items-center gap-2">
@@ -520,7 +555,7 @@ document.addEventListener('DOMContentLoaded',function(){
                 accentColor: '#1d4ed8'
             };
 
-            var state = { sem: 'sem1', year: 'all', branch: 'all', subject: 'all', search: '' };
+            var state = { sem: 'sem1', year: 'home', branch: 'all', subject: 'all', search: '' };
             var lectures = [];
             var cart = [];
             var debts = [];
@@ -649,6 +684,7 @@ document.addEventListener('DOMContentLoaded',function(){
             }
 
             function yearMatches(lecYearKey) {
+                if (state.year === 'home') return false;
                 if (state.year === 'all') return true;
                 if (state.year === 'year1' || state.year === 'year2') return lecYearKey === state.year;
                 if (state.year === 'year3') {
@@ -919,9 +955,11 @@ document.addEventListener('DOMContentLoaded',function(){
                         state.branch = 'all';
                         state.subject = 'all';
                         document.querySelectorAll('.year-btn').forEach(function (b) {
-                            var active = b === btn;
-                            b.className = 'year-btn px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap shrink-0 transition ' + (active ? 'font-extrabold bg-royal-700 text-white shadow-sm' : 'font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100');
+                            b.classList.toggle('is-active', b === btn);
+                            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
                         });
+                        var gateway = document.getElementById('yearGateway');
+                        if (gateway) gateway.classList.add('year-selected');
                         renderLectures();
                     });
                 });
