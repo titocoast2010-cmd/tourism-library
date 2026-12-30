@@ -1,7 +1,7 @@
 {
   "version": "tourism_library_v3",
   "currency": "SYP_NEW",
-  "exportedAt": "2026-12-29T05:53:52.580Z",
+  "exportedAt": "2026-12-30T11:15:59.058Z",
   "lectures": [
     {
       "id": "lec_1798523455085",
@@ -32,46 +32,6 @@
       "type": "نظري",
       "price": 250,
       "pages": 66
-    },
-    {
-      "id": "lec_sem1_year2_1",
-      "sem": "sem1",
-      "yearKey": "year2",
-      "subject": "مدخلى الى علم الضيافة",
-      "name": "مدخلى الى علم الضيافة - نظري - محاضرة 1",
-      "type": "نظري",
-      "price": 50,
-      "pages": 22
-    },
-    {
-      "id": "lec_sem1_year2_2",
-      "sem": "sem1",
-      "yearKey": "year2",
-      "subject": "مدخلى الى علم الضيافة",
-      "name": "مدخلى الى علم الضيافة - نظري - محاضرة 2",
-      "type": "نظري",
-      "price": 50,
-      "pages": 16
-    },
-    {
-      "id": "lec_sem1_year2_3",
-      "sem": "sem1",
-      "yearKey": "year2",
-      "subject": "مدخلى الى علم الضيافة",
-      "name": "مدخلى الى علم الضيافة - نظري - محاضرة 3+4",
-      "type": "نظري",
-      "price": 75,
-      "pages": 28
-    },
-    {
-      "id": "lec_sem1_year2_4",
-      "sem": "sem1",
-      "yearKey": "year2",
-      "subject": "مدخلى الى علم الضيافة",
-      "name": "مدخلى الى علم الضيافة - نظري - محاضرة 5",
-      "type": "نظري",
-      "price": 50,
-      "pages": 14
     },
     {
       "id": "lec_sem1_year2_5",
